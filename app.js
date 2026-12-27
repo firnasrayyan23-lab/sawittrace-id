@@ -1,83 +1,71 @@
 /* =====================================================================
    SawitTrace ID — Portal Transparansi + Enterprise Sidebar Dashboard
    Organic Multi-Vertex GIS Polygons + Interactive Draw + Full CRUD
-   100% Sesuai Pilihan A (Model Hybrid Ringan) • Kalimantan Timur
+   Platform Pemetaan Poligon & ICS • Kalimantan Timur
    ===================================================================== */
 
-const STORAGE_KEY_CLUSTERS = "sawittrace_clusters_v5";
-const STORAGE_KEY_QUEUE = "sawittrace_offline_queue_v5";
+const STORAGE_KEY_CLUSTERS = "sawittrace_clusters_v6";
+const STORAGE_KEY_QUEUE = "sawittrace_offline_queue_v6";
 
 const DEFAULT_CLUSTERS = [
   {
     id: "kukar",
     code: "ID-KUK-014",
     name: "Klaster KUD Rimba Lestari",
-    district: "Kutai Kartanegara, Kaltim",
+    district: "Muara Kaman, Kutai Kartanegara",
     photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Perkebunan_kelapa_sawit_milik_rakyat_%281%29.JPG/960px-Perkebunan_kelapa_sawit_milik_rakyat_%281%29.JPG",
     photoFallback: "assets/cluster_kukar.jpg",
     targetHa: 300,
-    center: [-0.4918, 116.9522],
-    forestZone: [
-      [-0.486, 116.9562], [-0.4856, 116.9605], [-0.4864, 116.9652],
-      [-0.4895, 116.9665], [-0.4932, 116.9658], [-0.4962, 116.9635],
-      [-0.4958, 116.9585], [-0.4935, 116.9568], [-0.4912, 116.9554], [-0.4882, 116.9558]
-    ],
-    desc: "Klaster sawit swadaya Kecamatan Anggana dalam pendampingan persiapan poligon e-STDB dan arsip ICS menuju wajib ISPO 2029.",
+    center: [-0.278, 116.772],
+    forestZone: [[-0.2724, 116.776], [-0.272, 116.7808], [-0.2732, 116.7852], [-0.2768, 116.7864], [-0.2808, 116.7856], [-0.2834, 116.7828], [-0.2828, 116.7782], [-0.28, 116.7766], [-0.277, 116.7754], [-0.2744, 116.7762]],
+    desc: "Klaster sawit swadaya Kecamatan Muara Kaman dalam pendampingan pemetaan poligon e-STDB dan arsip ICS menuju wajib ISPO 2029.",
     parcels: [
-      { id: "ST-KUK-001", farmer: "H. Supriadi (Demo)", village: "Sungai Meriam", areaHa: 2.93, legalType: "SKT Desa", plantYear: 2014, forestOverlap: false, docs: { polygon: true, ktp: true, landDoc: true, noForest: true }, coords: [[-0.48993, 116.94657], [-0.48958, 116.94607], [-0.48927, 116.94548], [-0.48968, 116.94487], [-0.49017, 116.94463], [-0.49075, 116.94454], [-0.49098, 116.94518], [-0.49087, 116.94584], [-0.49052, 116.94643]] },
-      { id: "ST-KUK-002", farmer: "Siti Rahmawati (Demo)", village: "Sungai Meriam", areaHa: 2.14, legalType: "SHM", plantYear: 2016, forestOverlap: false, docs: { polygon: true, ktp: true, landDoc: true, noForest: true }, coords: [[-0.49026, 116.9494], [-0.48966, 116.94943], [-0.48939, 116.9488], [-0.48928, 116.94815], [-0.48975, 116.94783], [-0.49027, 116.94794], [-0.49075, 116.94836], [-0.49065, 116.949]] },
-      { id: "ST-KUK-003", farmer: "M. Ridwan (Demo)", village: "Sidomulyo", areaHa: 3.32, legalType: "SKT Desa", plantYear: 2013, forestOverlap: false, docs: { polygon: true, ktp: true, landDoc: false, noForest: true }, coords: [[-0.49255, 116.94682], [-0.49222, 116.94624], [-0.49226, 116.94558], [-0.49245, 116.94481], [-0.49312, 116.94459], [-0.49358, 116.94496], [-0.49388, 116.94548], [-0.49377, 116.94623], [-0.49318, 116.94661]] },
-      { id: "ST-KUK-004", farmer: "Ardiansyah (Demo)", village: "Sidomulyo", areaHa: 2.48, legalType: "SHM", plantYear: 2017, forestOverlap: false, docs: { polygon: true, ktp: true, landDoc: true, noForest: true }, coords: [[-0.49308, 116.94995], [-0.49246, 116.94992], [-0.49212, 116.94927], [-0.49232, 116.94865], [-0.49269, 116.9481], [-0.49329, 116.94837], [-0.49359, 116.94895], [-0.49361, 116.94965]] },
-      { id: "ST-KUK-005", farmer: "Nurhayati (Demo)", village: "Handil Terusan", areaHa: 3.62, legalType: "SKT Desa", plantYear: 2012, forestOverlap: false, docs: { polygon: true, ktp: false, landDoc: false, noForest: true }, coords: [[-0.48993, 116.95341], [-0.48946, 116.95291], [-0.48906, 116.95228], [-0.48949, 116.95161], [-0.48995, 116.95114], [-0.4906, 116.95109], [-0.49086, 116.9518], [-0.49099, 116.95253], [-0.49054, 116.9531]] },
-      { id: "ST-KUK-006", farmer: "Bambang Sutrisno (Demo)", village: "Handil Terusan", areaHa: 2.66, legalType: "SHM", plantYear: 2015, forestOverlap: false, docs: { polygon: true, ktp: true, landDoc: true, noForest: true }, coords: [[-0.49339, 116.95323], [-0.49273, 116.95335], [-0.49233, 116.95271], [-0.49214, 116.95201], [-0.49263, 116.9516], [-0.49326, 116.95147], [-0.49373, 116.95206], [-0.49371, 116.95272]] },
-      { id: "ST-KUK-007", farmer: "Junaidi (Demo)", village: "Muara Pantuan", areaHa: 3.46, legalType: "SKT Desa", plantYear: 2018, forestOverlap: true, docs: { polygon: true, ktp: true, landDoc: true, noForest: false }, coords: [[-0.48948, 116.95733], [-0.48907, 116.95681], [-0.48877, 116.95613], [-0.48928, 116.95554], [-0.48979, 116.95515], [-0.49043, 116.9552], [-0.49057, 116.95593], [-0.49063, 116.95665], [-0.49009, 116.95711]] },
-      { id: "ST-KUK-008", farmer: "Hendra Kusuma (Demo)", village: "Sungai Meriam", areaHa: 2.26, legalType: "SHM", plantYear: 2019, forestOverlap: false, docs: { polygon: true, ktp: true, landDoc: true, noForest: true }, coords: [[-0.49531, 116.94919], [-0.49491, 116.94874], [-0.49463, 116.94813], [-0.49498, 116.94752], [-0.49547, 116.94736], [-0.49599, 116.94754], [-0.49606, 116.94826], [-0.49584, 116.94891]] }
+      {"id": "ST-KUK-001", "farmer": "H. Supriadi", "village": "Benua Puhun", "areaHa": 2.53, "legalType": "SKT Desa", "plantYear": 2014, "forestOverlap": false, "docs": {"polygon": true, "ktp": true, "landDoc": true, "noForest": true}, "coords": [[-0.27544, 116.76625], [-0.27504, 116.76588], [-0.27538, 116.76527], [-0.27585, 116.76492], [-0.27644, 116.76467], [-0.27677, 116.76509], [-0.27685, 116.76566], [-0.2764, 116.76615], [-0.27586, 116.76656]]},
+      {"id": "ST-KUK-002", "farmer": "Siti Rahmawati", "village": "Benua Puhun", "areaHa": 1.93, "legalType": "SHM", "plantYear": 2016, "forestOverlap": false, "docs": {"polygon": true, "ktp": true, "landDoc": true, "noForest": true}, "coords": [[-0.27526, 116.76883], [-0.27555, 116.7684], [-0.276, 116.76817], [-0.27657, 116.76803], [-0.27694, 116.76838], [-0.27706, 116.76882], [-0.27665, 116.76915], [-0.27614, 116.76942], [-0.27568, 116.76915]]},
+      {"id": "ST-KUK-003", "farmer": "M. Ridwan", "village": "Rantau Hempang", "areaHa": 2.89, "legalType": "SKT Desa", "plantYear": 2013, "forestOverlap": false, "docs": {"polygon": true, "ktp": true, "landDoc": false, "noForest": true}, "coords": [[-0.2782, 116.76528], [-0.27867, 116.76506], [-0.2793, 116.76498], [-0.27979, 116.76551], [-0.28002, 116.76612], [-0.2796, 116.76649], [-0.27906, 116.76675], [-0.27849, 116.7663], [-0.27793, 116.7658]]},
+      {"id": "ST-KUK-004", "farmer": "Ardiansyah", "village": "Rantau Hempang", "areaHa": 2.19, "legalType": "SHM", "plantYear": 2017, "forestOverlap": false, "docs": {"polygon": true, "ktp": true, "landDoc": true, "noForest": true}, "coords": [[-0.27899, 116.76825], [-0.27946, 116.76814], [-0.2798, 116.76867], [-0.27994, 116.76928], [-0.27962, 116.76968], [-0.27921, 116.76996], [-0.2788, 116.76953], [-0.27841, 116.76904], [-0.27863, 116.7685]]},
+      {"id": "ST-KUK-005", "farmer": "Nurhayati", "village": "Panca Jaya", "areaHa": 3.17, "legalType": "SKT Desa", "plantYear": 2012, "forestOverlap": false, "docs": {"polygon": true, "ktp": false, "landDoc": false, "noForest": true}, "coords": [[-0.2755, 116.77287], [-0.27518, 116.77231], [-0.27513, 116.77161], [-0.27561, 116.77108], [-0.27619, 116.77066], [-0.27661, 116.77109], [-0.277, 116.77159], [-0.27662, 116.77228], [-0.27612, 116.77264]]},
+      {"id": "ST-KUK-006", "farmer": "Bambang Sutrisno", "village": "Panca Jaya", "areaHa": 2.37, "legalType": "SHM", "plantYear": 2015, "forestOverlap": false, "docs": {"polygon": true, "ktp": true, "landDoc": true, "noForest": true}, "coords": [[-0.27837, 116.77257], [-0.27831, 116.77206], [-0.2788, 116.77167], [-0.27939, 116.77136], [-0.27982, 116.77168], [-0.28022, 116.77205], [-0.27983, 116.77255], [-0.27932, 116.77282], [-0.27869, 116.77298]]},
+      {"id": "ST-KUK-007", "farmer": "Junaidi", "village": "Muara Siran", "areaHa": 2.98, "legalType": "SKT Desa", "plantYear": 2018, "forestOverlap": true, "docs": {"polygon": true, "ktp": true, "landDoc": true, "noForest": false}, "coords": [[-0.27474, 116.77588], [-0.27524, 116.77554], [-0.27586, 116.7753], [-0.27643, 116.77574], [-0.27696, 116.77623], [-0.2766, 116.77671], [-0.27606, 116.77691], [-0.27536, 116.77697], [-0.2749, 116.77646]]},
+      {"id": "ST-KUK-008", "farmer": "Hendra Kusuma", "village": "Benua Puhun", "areaHa": 2.01, "legalType": "SHM", "plantYear": 2019, "forestOverlap": false, "docs": {"polygon": true, "ktp": true, "landDoc": true, "noForest": true}, "coords": [[-0.28119, 116.76754], [-0.28161, 116.76733], [-0.28202, 116.76778], [-0.28241, 116.76827], [-0.28218, 116.76872], [-0.2818, 116.7689], [-0.28132, 116.76893], [-0.28098, 116.76842], [-0.28085, 116.76785]]}
     ]
   },
   {
     id: "paser",
     code: "ID-PSR-009",
     name: "Klaster Koperasi Bumi Sejahtera",
-    district: "Kabupaten Paser, Kaltim",
+    district: "Long Kali, Kabupaten Paser",
     photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Panen_Sawit.jpg/960px-Panen_Sawit.jpg",
     photoFallback: "assets/cluster_paser.jpg",
     targetHa: 260,
-    center: [-1.8118, 116.1222],
-    forestZone: [
-      [-1.8058, 116.1264], [-1.8055, 116.1312], [-1.8072, 116.1358],
-      [-1.8115, 116.1364], [-1.8156, 116.1342], [-1.816, 116.1288],
-      [-1.8132, 116.1262], [-1.8102, 116.1255], [-1.8078, 116.1268]
-    ],
-    desc: "Sentra pekebun sawit rakyat wilayah Kuaro–Long Ikis dengan progres kelengkapan SHM/SKT tinggi siap menuju audit eksternal ISPO.",
+    center: [-1.452, 116.385],
+    forestZone: [[-1.4464, 116.389], [-1.446, 116.3938], [-1.4472, 116.3982], [-1.4508, 116.3994], [-1.4548, 116.3986], [-1.4574, 116.3958], [-1.4568, 116.3912], [-1.454, 116.3896], [-1.451, 116.3884], [-1.4484, 116.3892]],
+    desc: "Sentra pekebun sawit rakyat koridor Long Kali–Long Ikis dengan progres kelengkapan SHM/SKT tinggi menuju audit ISPO.",
     parcels: [
-      { id: "ST-PSR-001", farmer: "Slamet Riyadi (Demo)", village: "Kerta Bumi", areaHa: 3.12, legalType: "SHM", plantYear: 2014, forestOverlap: false, docs: { polygon: true, ktp: true, landDoc: true, noForest: true }, coords: [[-1.81, 116.11673], [-1.80958, 116.11625], [-1.80925, 116.11564], [-1.80964, 116.11502], [-1.81009, 116.11459], [-1.81068, 116.11461], [-1.81091, 116.11525], [-1.81102, 116.11594], [-1.81057, 116.11644]] },
-      { id: "ST-PSR-002", farmer: "Dewi Sartika (Demo)", village: "Kerta Bumi", areaHa: 2.52, legalType: "SHM", plantYear: 2015, forestOverlap: false, docs: { polygon: true, ktp: true, landDoc: true, noForest: true }, coords: [[-1.81031, 116.11966], [-1.80968, 116.11966], [-1.80942, 116.11897], [-1.80937, 116.11827], [-1.80988, 116.11792], [-1.81043, 116.11812], [-1.81095, 116.11859], [-1.81078, 116.1193]] },
-      { id: "ST-PSR-003", farmer: "Darmawan (Demo)", village: "Rangan", areaHa: 3.48, legalType: "SHM", plantYear: 2013, forestOverlap: false, docs: { polygon: true, ktp: true, landDoc: true, noForest: true }, coords: [[-1.81262, 116.11707], [-1.81228, 116.11647], [-1.81213, 116.11582], [-1.81237, 116.11502], [-1.81303, 116.1149], [-1.81353, 116.11511], [-1.81397, 116.11558], [-1.81378, 116.11636], [-1.81326, 116.11683]] },
-      { id: "ST-PSR-004", farmer: "Syahruddin (Demo)", village: "Rangan", areaHa: 2.72, legalType: "SKT Desa", plantYear: 2017, forestOverlap: false, docs: { polygon: true, ktp: true, landDoc: true, noForest: true }, coords: [[-1.81343, 116.1203], [-1.81278, 116.12033], [-1.81241, 116.11965], [-1.81225, 116.11888], [-1.8128, 116.11858], [-1.81339, 116.11854], [-1.8139, 116.11911], [-1.8138, 116.11982]] },
-      { id: "ST-PSR-005", farmer: "Kartini (Demo)", village: "Padang Jaya", areaHa: 2.33, legalType: "SKT Desa", plantYear: 2018, forestOverlap: false, docs: { polygon: true, ktp: true, landDoc: false, noForest: true }, coords: [[-1.81018, 116.12358], [-1.80976, 116.12313], [-1.8095, 116.1225], [-1.80988, 116.12193], [-1.8104, 116.12181], [-1.81096, 116.12195], [-1.81102, 116.12269], [-1.81072, 116.12327]] }
+      {"id": "ST-PSR-001", "farmer": "Slamet Riyadi", "village": "Mendik", "areaHa": 2.71, "legalType": "SHM", "plantYear": 2014, "forestOverlap": false, "docs": {"polygon": true, "ktp": true, "landDoc": true, "noForest": true}, "coords": [[-1.44907, 116.37878], [-1.4495, 116.37833], [-1.45006, 116.37814], [-1.45076, 116.37808], [-1.45112, 116.37856], [-1.45119, 116.3791], [-1.45064, 116.37941], [-1.44999, 116.37963], [-1.44951, 116.37923]]},
+      {"id": "ST-PSR-002", "farmer": "Dewi Sartika", "village": "Mendik", "areaHa": 2.19, "legalType": "SHM", "plantYear": 2015, "forestOverlap": false, "docs": {"polygon": true, "ktp": true, "landDoc": true, "noForest": true}, "coords": [[-1.44978, 116.38144], [-1.45022, 116.38131], [-1.45077, 116.38133], [-1.45112, 116.38186], [-1.45123, 116.38241], [-1.45082, 116.38267], [-1.45033, 116.38282], [-1.44989, 116.38236], [-1.44948, 116.38185]]},
+      {"id": "ST-PSR-003", "farmer": "Darmawan", "village": "Makmur Jaya", "areaHa": 3.07, "legalType": "SHM", "plantYear": 2013, "forestOverlap": false, "docs": {"polygon": true, "ktp": true, "landDoc": true, "noForest": true}, "coords": [[-1.45309, 116.37809], [-1.45366, 116.37805], [-1.45396, 116.37872], [-1.45402, 116.37947], [-1.45356, 116.37987], [-1.45303, 116.38013], [-1.45263, 116.37954], [-1.45227, 116.3789], [-1.45262, 116.37831]]},
+      {"id": "ST-PSR-004", "farmer": "Syahruddin", "village": "Makmur Jaya", "areaHa": 2.37, "legalType": "SKT Desa", "plantYear": 2017, "forestOverlap": false, "docs": {"polygon": true, "ktp": true, "landDoc": true, "noForest": true}, "coords": [[-1.45283, 116.38304], [-1.45263, 116.38253], [-1.45268, 116.38192], [-1.45317, 116.38153], [-1.45371, 116.38125], [-1.45402, 116.38168], [-1.45428, 116.38216], [-1.45386, 116.38269], [-1.45339, 116.38294]]},
+      {"id": "ST-PSR-005", "farmer": "Kartini", "village": "Muara Lambakan", "areaHa": 2.1, "legalType": "SKT Desa", "plantYear": 2018, "forestOverlap": false, "docs": {"polygon": true, "ktp": true, "landDoc": false, "noForest": true}, "coords": [[-1.44957, 116.38562], [-1.44959, 116.38514], [-1.45011, 116.38485], [-1.4507, 116.38465], [-1.45105, 116.38501], [-1.45137, 116.38541], [-1.45094, 116.38582], [-1.45042, 116.38599], [-1.44981, 116.38605]]}
     ]
   },
   {
     id: "kutim",
     code: "ID-KTM-021",
-    name: "Klaster Gapoktan Sangatta Hijau",
-    district: "Kutai Timur, Kaltim",
+    name: "Klaster Gapoktan Wahau Lestari",
+    district: "Muara Wahau, Kutai Timur",
     photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Palm_oil_plantations_ESA19484729.jpeg/960px-Palm_oil_plantations_ESA19484729.jpeg",
     photoFallback: "assets/cluster_kutim.jpg",
     targetHa: 320,
-    center: [0.5082, 117.5322],
-    forestZone: [
-      [0.5138, 117.5364], [0.5142, 117.5415], [0.5124, 117.546],
-      [0.5082, 117.5466], [0.5044, 117.5442], [0.5042, 117.5384],
-      [0.5068, 117.5362], [0.5096, 117.5356], [0.512, 117.5368]
-    ],
-    desc: "Tahap awal survei poligon offline untuk pemisahan persil APL dengan zona lindung sebelum pendaftaran e-STDB kolektif.",
+    center: [1.142, 116.868],
+    forestZone: [[1.1476, 116.872], [1.148, 116.8768], [1.1468, 116.8812], [1.1432, 116.8824], [1.1392, 116.8816], [1.1366, 116.8788], [1.1372, 116.8742], [1.14, 116.8726], [1.143, 116.8714], [1.1456, 116.8722]],
+    desc: "Pemetaan poligon kebun sawit rakyat wilayah Muara Wahau–Kongbeng untuk pemisahan persil APL dan kawasan hutan sebelum pendaftaran e-STDB.",
     parcels: [
-      { id: "ST-KTM-001", farmer: "Yusuf Effendi (Demo)", village: "Teluk Lingga", areaHa: 3.67, legalType: "SHM", plantYear: 2015, forestOverlap: false, docs: { polygon: true, ktp: true, landDoc: true, noForest: true }, coords: [[0.51006, 117.52683], [0.5105, 117.52629], [0.51078, 117.52561], [0.51037, 117.52497], [0.50988, 117.52449], [0.50921, 117.5245], [0.50901, 117.52525], [0.50894, 117.52599], [0.50943, 117.52653]] },
-      { id: "ST-KTM-002", farmer: "Rusliansyah (Demo)", village: "Teluk Lingga", areaHa: 2.94, legalType: "SKT Desa", plantYear: 2016, forestOverlap: false, docs: { polygon: true, ktp: true, landDoc: false, noForest: true }, coords: [[0.50944, 117.53012], [0.51009, 117.53015], [0.51046, 117.52942], [0.51051, 117.52862], [0.50995, 117.52832], [0.50931, 117.52826], [0.50896, 117.52899], [0.50894, 117.52975]] },
-      { id: "ST-KTM-003", farmer: "Mariani (Demo)", village: "Swarga Bara", areaHa: 2.61, legalType: "SKT Desa", plantYear: 2018, forestOverlap: false, docs: { polygon: true, ktp: true, landDoc: true, noForest: true }, coords: [[0.50715, 117.52696], [0.50749, 117.5264], [0.50765, 117.52569], [0.50708, 117.52524], [0.50651, 117.52521], [0.50598, 117.52552], [0.50606, 117.52627], [0.50652, 117.52678]] },
-      { id: "ST-KTM-004", farmer: "Faisal Rahman (Demo)", village: "Swarga Bara", areaHa: 3.34, legalType: "Belum Lengkap", plantYear: 2017, forestOverlap: true, docs: { polygon: true, ktp: true, landDoc: false, noForest: false }, coords: [[0.50963, 117.53758], [0.5102, 117.53724], [0.51073, 117.53675], [0.51053, 117.53601], [0.51022, 117.53546], [0.50964, 117.53523], [0.50922, 117.53583], [0.5089, 117.53647], [0.50917, 117.53711]] },
-      { id: "ST-KTM-005", farmer: "Surya Ningsih (Demo)", village: "Singa Gembara", areaHa: 2.84, legalType: "Belum Lengkap", plantYear: 2019, forestOverlap: false, docs: { polygon: true, ktp: false, landDoc: false, noForest: true }, coords: [[0.50695, 117.53074], [0.50751, 117.53039], [0.50741, 117.52961], [0.50711, 117.52887], [0.50645, 117.52888], [0.50604, 117.52932], [0.50586, 117.53003], [0.50633, 117.53063]] }
+      {"id": "ST-KTM-001", "farmer": "Yusuf Effendi", "village": "Miau Baru", "areaHa": 3.17, "legalType": "SHM", "plantYear": 2015, "forestOverlap": false, "docs": {"polygon": true, "ktp": true, "landDoc": true, "noForest": true}, "coords": [[1.14443, 116.86082], [1.14389, 116.86075], [1.14323, 116.86088], [1.14292, 116.86157], [1.14289, 116.86224], [1.14342, 116.86248], [1.14404, 116.86256], [1.14447, 116.86193], [1.14486, 116.86125]]},
+      {"id": "ST-KTM-002", "farmer": "Rusliansyah", "village": "Miau Baru", "areaHa": 2.54, "legalType": "SKT Desa", "plantYear": 2016, "forestOverlap": false, "docs": {"polygon": true, "ktp": true, "landDoc": false, "noForest": true}, "coords": [[1.14363, 116.86574], [1.14415, 116.86569], [1.14432, 116.86504], [1.14427, 116.86436], [1.1438, 116.86407], [1.14328, 116.86391], [1.14301, 116.86449], [1.14278, 116.86512], [1.14318, 116.8656]]},
+      {"id": "ST-KTM-003", "farmer": "Mariani", "village": "Kongbeng Indah", "areaHa": 2.27, "legalType": "SKT Desa", "plantYear": 2018, "forestOverlap": false, "docs": {"polygon": true, "ktp": true, "landDoc": true, "noForest": true}, "coords": [[1.14148, 116.86253], [1.14159, 116.862], [1.14145, 116.86142], [1.14092, 116.86112], [1.14035, 116.86093], [1.14012, 116.86139], [1.13994, 116.86189], [1.14043, 116.86235], [1.14093, 116.86251]]},
+      {"id": "ST-KTM-004", "farmer": "Faisal Rahman", "village": "Sri Pantun", "areaHa": 2.89, "legalType": "Belum Lengkap", "plantYear": 2017, "forestOverlap": true, "docs": {"polygon": true, "ktp": true, "landDoc": false, "noForest": false}, "coords": [[1.1448, 116.87231], [1.14469, 116.87175], [1.14404, 116.87151], [1.14331, 116.87139], [1.14297, 116.87187], [1.14268, 116.87239], [1.14326, 116.87279], [1.14388, 116.87289], [1.1446, 116.87285]]},
+      {"id": "ST-KTM-005", "farmer": "Surya Ningsih", "village": "Wahau Baru", "areaHa": 2.47, "legalType": "Belum Lengkap", "plantYear": 2019, "forestOverlap": false, "docs": {"polygon": true, "ktp": false, "landDoc": false, "noForest": true}, "coords": [[1.14143, 116.86462], [1.1409, 116.86447], [1.14029, 116.86444], [1.13993, 116.86498], [1.13961, 116.86555], [1.14005, 116.86587], [1.14058, 116.86589], [1.1412, 116.86574], [1.14145, 116.86517]]}
     ]
   }
 ];
@@ -115,7 +103,7 @@ const REGION_PRESETS = {
     district: "Kutai Kartanegara, Kaltim",
     prefix: "ST-KUK-",
     codePrefix: "ID-KUK-",
-    center: [-0.985, 117.065],
+    center: [-0.212, 116.762],
     photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Perkebunan_kelapa_sawit_milik_rakyat_%281%29.JPG/960px-Perkebunan_kelapa_sawit_milik_rakyat_%281%29.JPG",
     photoFallback: "assets/cluster_kukar.jpg"
   },
@@ -123,7 +111,7 @@ const REGION_PRESETS = {
     district: "Kabupaten Paser, Kaltim",
     prefix: "ST-PSR-",
     codePrefix: "ID-PSR-",
-    center: [-1.792, 116.148],
+    center: [-1.428, 116.408],
     photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Panen_Sawit.jpg/960px-Panen_Sawit.jpg",
     photoFallback: "assets/cluster_paser.jpg"
   },
@@ -131,7 +119,7 @@ const REGION_PRESETS = {
     district: "Kutai Timur, Kaltim",
     prefix: "ST-KTM-",
     codePrefix: "ID-KTM-",
-    center: [0.532, 117.515],
+    center: [1.248, 116.868],
     photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Palm_oil_plantations_ESA19484729.jpeg/960px-Palm_oil_plantations_ESA19484729.jpeg",
     photoFallback: "assets/cluster_kutim.jpg"
   },
@@ -139,7 +127,7 @@ const REGION_PRESETS = {
     district: "Kabupaten Berau, Kaltim",
     prefix: "ST-BRU-",
     codePrefix: "ID-BRU-",
-    center: [2.142, 117.465],
+    center: [2.201, 117.178],
     photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Palm_oil_plantations_ESA19484729.jpeg/960px-Palm_oil_plantations_ESA19484729.jpeg",
     photoFallback: "assets/cluster_kutim.jpg"
   },
@@ -147,7 +135,7 @@ const REGION_PRESETS = {
     district: "Penajam Paser Utara (PPU), Kaltim",
     prefix: "ST-PPU-",
     codePrefix: "ID-PPU-",
-    center: [-1.298, 116.695],
+    center: [-1.342, 116.532],
     photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Panen_Sawit.jpg/960px-Panen_Sawit.jpg",
     photoFallback: "assets/cluster_paser.jpg"
   }
@@ -402,7 +390,7 @@ function renderPortalClusterCards() {
             <div class="progress-track sm"><div class="progress-fill" style="width:${pct}%"></div></div>
           </div>
           <div class="cc-stats">
-            <div><span>Luas Sampel Terpetakan</span><strong class="num">${area.toFixed(2).replace(".", ",")} Ha</strong></div>
+            <div><span>Luas Terpetakan</span><strong class="num">${area.toFixed(2).replace(".", ",")} Ha</strong></div>
             <div><span>Flag Verifikasi Hutan</span><strong style="color:${flags > 0 ? "#B83227" : "#1E7A4E"}">${flags > 0 ? flags + " Persil Flag" : "0 (Aman APL)"}</strong></div>
           </div>
         </div>
@@ -443,7 +431,7 @@ function refreshDashboardAll() {
     selectedParcelId = parcels[0] ? parcels[0].id : null;
   }
 
-  document.getElementById("dashClusterSubtitle").textContent = `${c.name} • ${c.district} (Simulasi Pra-Pilot)`;
+  document.getElementById("dashClusterSubtitle").textContent = `${c.name} • ${c.district}`;
   document.getElementById("kpiReadiness").textContent = pct + "%";
   document.getElementById("kpiReadyCount").textContent = `${ready} / ${total} persil siap e-STDB`;
   document.getElementById("kpiArea").textContent = area.toFixed(2).replace(".", ",") + " Ha";
@@ -539,7 +527,7 @@ function renderOverviewCharts(ready, pending, flagged, total, parcels) {
 
 function renderActivityLog(c, ready, pending, flagged) {
   const items = [
-    { dot: "", text: `${ready} persil di ${c.name} lulus cek spasial multi-titik & kelengkapan dasar e-STDB.`, time: "Pembaruan Klaster • Simulasi Des 2026" },
+    { dot: "", text: `${ready} persil di ${c.name} lulus cek spasial multi-titik & kelengkapan dasar e-STDB.`, time: "Pembaruan Klaster • Des 2026" },
     { dot: "warn", text: `${pending} persil menunggu foto salinan SKT/SHM atau KTP dari pengurus ICS.`, time: "Tindak Lanjut KUD" },
     { dot: flagged > 0 ? "err" : "", text: flagged > 0 ? `${flagged} persil terdeteksi menyentuh zona kawasan hutan — diteruskan ke Dinas/BPN.` : "0 persil overlap kawasan hutan pada klaster ini.", time: "Cek Overlay GIS" },
     { dot: "", text: "Paket ekspor GeoJSON WGS84 siap diunduh untuk unggah ke portal e-STDB Kementan.", time: "Format Standar Terbuka" }
@@ -617,7 +605,7 @@ function initMap() {
     try {
       leafletMap = L.map("leafletMap", { center: getCluster().center, zoom: 15, zoomControl: true });
       const sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
-        attribution: "Citra Satelit Esri • SawitTrace ID Kaltim",
+        attribution: "Citra Satelit Esri",
         maxZoom: 18
       });
       let errCount = 0;
@@ -779,7 +767,7 @@ function renderMapPolygons() {
 
     forestLayer = L.polygon(c.forestZone, {
       color: "#0E4A29", weight: 2, dashArray: "6 5", fillColor: "#145A32", fillOpacity: 0.28
-    }).addTo(leafletMap).bindTooltip("Zona Kawasan Hutan (Simulasi Overlay)", { sticky: true });
+    }).addTo(leafletMap).bindTooltip("Batas Zona Kawasan Hutan", { sticky: true });
     forestLayer.on("click", (e) => {
       if (isDrawing) {
         L.DomEvent.stopPropagation(e);
@@ -849,7 +837,7 @@ function renderOfflineSvgMap() {
   html += `
     <polygon points="${fStr}" fill="url(#forestH)" stroke="#124A2B" stroke-width="2" stroke-dasharray="7 5"/>
     <text x="${fCx}" y="${fCy - 4}" text-anchor="middle" fill="#124A2B" font-size="11.5" font-weight="700" font-family="Libre Franklin, Source Sans 3, sans-serif">ZONA KAWASAN HUTAN</text>
-    <text x="${fCx}" y="${fCy + 12}" text-anchor="middle" fill="#2E6346" font-size="10.5" font-family="Source Sans 3, sans-serif">(Simulasi Overlay)</text>
+    <text x="${fCx}" y="${fCy + 12}" text-anchor="middle" fill="#2E6346" font-size="10.5" font-family="Source Sans 3, sans-serif">Batas Overlay</text>
   `;
 
   c.parcels.forEach(p => {
@@ -1027,7 +1015,7 @@ function openParcelModal(mode = "create", parcelId = null, drawnCoords = null) {
 
     summary.className = p.forestOverlap ? "modal-geo-summary warn" : "modal-geo-summary";
     summary.innerHTML = p.forestOverlap
-      ? `<strong>Flag Kawasan Hutan:</strong> Poligon (${p.coords.length} titik) menyentuh zona hutan simulasi. Gunakan <em>Ubah Bentuk Poligon di Peta</em> jika batas keliru.`
+      ? `<strong>Flag Kawasan Hutan:</strong> Poligon (${p.coords.length} titik) menyentuh batas kawasan hutan. Gunakan <em>Ubah Bentuk Poligon di Peta</em> jika batas keliru.`
       : `<strong>Poligon Aman (APL):</strong> Terbentuk dari ${p.coords.length} titik koordinat WGS84 di ${getCluster().name}.`;
   } else {
     const newId = nextParcelId();
@@ -1042,7 +1030,7 @@ function openParcelModal(mode = "create", parcelId = null, drawnCoords = null) {
     drawBtn.hidden = hasDrawn;
 
     document.getElementById("mFarmer").value = "";
-    document.getElementById("mVillage").value = getParcels()[0] ? getParcels()[0].village : "Sungai Meriam";
+    document.getElementById("mVillage").value = getParcels()[0] ? getParcels()[0].village : "Benua Puhun";
     document.getElementById("mArea").value = estHa.toFixed(2);
     document.getElementById("mYear").value = "2016";
     document.getElementById("mLegal").value = "SKT Desa";
@@ -1089,7 +1077,7 @@ function promptDeleteParcel(id) {
   if (!p) return;
   openConfirmModal(
     `Hapus Persil ${p.id}?`,
-    `Data kebun milik ${p.farmer} (Desa ${p.village}, ${Number(p.areaHa).toFixed(2).replace(".", ",")} Ha) akan dihapus dari klaster ${getCluster().name}. Anda tetap bisa memulihkan data contoh kapan saja lewat Reset Data Demo.`,
+    `Data kebun milik ${p.farmer} (Desa ${p.village}, ${Number(p.areaHa).toFixed(2).replace(".", ",")} Ha) akan dihapus dari klaster ${getCluster().name}. Anda dapat mengembalikan data awal kapan saja melalui Reset Data Awal.`,
     "Ya, Hapus Persil",
     () => {
       const c = getCluster();
@@ -1106,9 +1094,9 @@ function promptDeleteParcel(id) {
 
 function promptResetDemo() {
   openConfirmModal(
-    "Reset Seluruh Data Demo?",
-    "Semua perubahan (tambah, edit, hapus, dan antrean offline) akan dikembalikan ke data awal simulasi 3 klaster Kalimantan Timur.",
-    "Ya, Reset Demo",
+    "Reset Data ke Kondisi Awal?",
+    "Semua perubahan data persil, klaster baru, dan antrean offline akan dikembalikan ke data awal 3 klaster Kalimantan Timur.",
+    "Ya, Reset Data",
     () => {
       localStorage.removeItem(STORAGE_KEY_CLUSTERS);
       localStorage.removeItem(STORAGE_KEY_QUEUE);
@@ -1120,7 +1108,7 @@ function promptResetDemo() {
       renderPortalClusterCards();
       refreshDashboardAll();
       if (leafletMap) leafletMap.setView(getCluster().center, 15);
-      showToast("Data demo SawitTrace ID berhasil dikembalikan ke kondisi awal.");
+      showToast("Data SawitTrace ID berhasil dikembalikan ke kondisi awal.");
     }
   );
 }
@@ -1137,7 +1125,7 @@ function parcelsToGeoJSON(list) {
     features: list.map(p => ({
       type: "Feature",
       properties: {
-        parcel_id: p.id, cluster: c.name, farmer_demo: p.farmer, village: p.village,
+        parcel_id: p.id, cluster: c.name, farmer_name: p.farmer, village: p.village,
         area_ha: p.areaHa, legal_doc: p.legalType, plant_year: p.plantYear,
         vertex_count: p.coords.length,
         forest_flag: p.forestOverlap, estdb_status: getStatusMeta(getParcelStatus(p)).label
@@ -1231,7 +1219,7 @@ function promptDeleteCluster() {
   const c = getCluster();
   openConfirmModal(
     `Hapus Klaster "${c.name}"?`,
-    `Klaster ${c.name} (${c.parcels.length} persil) akan dihapus dari daftar. Anda tetap bisa memulihkan klaster bawaan kapan saja lewat Reset Data Demo.`,
+    `Klaster ${c.name} (${c.parcels.length} persil) akan dihapus dari daftar. Anda dapat mengembalikan data bawaan kapan saja melalui Reset Data Awal.`,
     "Ya, Hapus Klaster",
     () => {
       clusters = clusters.filter(item => item.id !== c.id);
@@ -1278,7 +1266,7 @@ function handleImportedParcel(newParcel) {
   if (resEl && activeView === "import") {
     if (overlap) {
       resEl.className = "import-result warn";
-      resEl.innerHTML = `<strong>${newParcel.id} Flag Kawasan Hutan:</strong> Poligon (${newParcel.coords.length} titik) menyentuh zona hutan simulasi — otomatis ditandai <em>Perlu Verifikasi Dinas</em>.`;
+      resEl.innerHTML = `<strong>${newParcel.id} Flag Kawasan Hutan:</strong> Poligon (${newParcel.coords.length} titik) menyentuh batas kawasan hutan — otomatis ditandai <em>Perlu Verifikasi Dinas</em>.`;
     } else {
       resEl.className = "import-result";
       resEl.innerHTML = `<strong>${newParcel.id} Berhasil Divalidasi (${Number(newParcel.areaHa).toFixed(2).replace(".", ",")} Ha • ${newParcel.coords.length} titik):</strong> Bebas kawasan hutan (APL) dan masuk ke Peta &amp; Dashboard.`;
@@ -1390,7 +1378,7 @@ function renderPassportView() {
   document.getElementById("pcProgFill").style.width = pct + "%";
   document.getElementById("pcNote").textContent =
     st === "ready" ? "Poligon & berkas lengkap — siap diunggah pengurus ke portal e-STDB."
-    : st === "flag" ? "Berbatasan kawasan hutan (simulasi) — menunggu verifikasi Dinas/BPN."
+    : st === "flag" ? "Berbatasan zona kawasan hutan — menunggu verifikasi Dinas/BPN."
     : "Poligon terpetakan — masih perlu melengkapi salinan KTP atau alas hak lahan.";
 
   document.getElementById("pcQrSvg").innerHTML = generateQrSvg(shareUrl);
@@ -1558,8 +1546,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const c1 = makeOrganicPolygon(center[0] + 0.0012, center[1] - 0.0045, 2.4, 3);
       const c2 = makeOrganicPolygon(center[0] - 0.0016, center[1] - 0.0018, 2.8, 7);
       initialParcels.push(
-        { id: `${reg.prefix}001`, farmer: "Anggota Awal 1 (Contoh)", village: "Desa Utama", areaHa: Number(calcAreaHa(c1).toFixed(2)), legalType: "SHM", plantYear: 2016, forestOverlap: checkForestOverlap(c1, forestZone), docs: { polygon: true, ktp: true, landDoc: true, noForest: !checkForestOverlap(c1, forestZone) }, coords: c1 },
-        { id: `${reg.prefix}002`, farmer: "Anggota Awal 2 (Contoh)", village: "Desa Utama", areaHa: Number(calcAreaHa(c2).toFixed(2)), legalType: "SKT Desa", plantYear: 2018, forestOverlap: checkForestOverlap(c2, forestZone), docs: { polygon: true, ktp: true, landDoc: false, noForest: !checkForestOverlap(c2, forestZone) }, coords: c2 }
+        { id: `${reg.prefix}001`, farmer: "H. Ahmad Fauzi", village: "Desa Utama", areaHa: Number(calcAreaHa(c1).toFixed(2)), legalType: "SHM", plantYear: 2016, forestOverlap: checkForestOverlap(c1, forestZone), docs: { polygon: true, ktp: true, landDoc: true, noForest: !checkForestOverlap(c1, forestZone) }, coords: c1 },
+        { id: `${reg.prefix}002`, farmer: "Mulyono", village: "Desa Utama", areaHa: Number(calcAreaHa(c2).toFixed(2)), legalType: "SKT Desa", plantYear: 2018, forestOverlap: checkForestOverlap(c2, forestZone), docs: { polygon: true, ktp: true, landDoc: false, noForest: !checkForestOverlap(c2, forestZone) }, coords: c2 }
       );
     }
 
@@ -1783,7 +1771,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const j = (seed % 4) * 0.0014;
     const coords = makeOrganicPolygon(clat - 0.0036, clng - 0.0022 + j, 2.55, seed);
     handleImportedParcel({
-      id: nextParcelId(), farmer: "Samsul Bahri (Sampel QField)", village: "Sungai Meriam",
+      id: nextParcelId(), farmer: "Samsul Bahri", village: "Benua Puhun",
       areaHa: Number(calcAreaHa(coords).toFixed(2)),
       legalType: "SHM", plantYear: 2016, forestOverlap: false,
       docs: { polygon: true, ktp: true, landDoc: true, noForest: true },
@@ -1797,7 +1785,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const seed = getParcels().length + offlineQueue.length + 5;
     const coords = makeOrganicPolygon(la - 0.0004, lo + 0.0008, 2.85, seed);
     handleImportedParcel({
-      id: nextParcelId(), farmer: "Rahmat Hidayat (Sampel Flag)", village: "Batas Hutan",
+      id: nextParcelId(), farmer: "Rahmat Hidayat", village: "Muara Siran",
       areaHa: Number(calcAreaHa(coords).toFixed(2)),
       legalType: "SKT Desa", plantYear: 2019, forestOverlap: true,
       docs: { polygon: true, ktp: true, landDoc: true, noForest: false },
