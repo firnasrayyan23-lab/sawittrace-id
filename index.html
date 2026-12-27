@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SawitTrace ID — Portal Transparansi &amp; Dashboard ICS Sawit Rakyat Kaltim</title>
+  <meta name="description" content="Platform pemetaan poligon offline-first, monitoring keterlacakan kebun, dan manajemen ICS digital siap e-STDB &amp; wajib ISPO 2029 di Kalimantan Timur." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="mode-portal">
+
+  <!-- =================================================================
+       MODE 1: PORTAL TRANSPARANSI PUBLIK (TANAMIN-GRADE LANDING & SHOWCASE)
+       ================================================================= -->
+  <div id="portalShell" class="portal-shell">
+    <header class="portal-nav">
+      <div class="container portal-nav-inner">
+        <a href="#top" class="brand">
+          <img src="assets/logo.svg" alt="SawitTrace ID" width="38" height="38" class="brand-logo" />
+          <div class="brand-text">
+            <span class="brand-name">SawitTrace ID</span>
+            <span class="brand-sub">Transparansi Sawit Rakyat • Kaltim</span>
+          </div>
+        </a>
+
+        <nav class="portal-links" aria-label="Navigasi Portal">
+          <a href="#klaster">Klaster Koperasi</a>
+          <a href="#alur">Alur Hybrid</a>
+          <a href="#dampak">Dampak &amp; SDGs</a>
+          <button type="button" class="link-btn" data-open-dash="simulasi">Simulasi Biaya</button>
+        </nav>
+
+        <div class="portal-cta-group">
+          <button type="button" class="btn btn-outline btn-sm" data-open-dash="kartu">Cek Kartu QR</button>
+          <button type="button" class="btn btn-primary btn-sm" data-open-dash="overview">
+            <span>Buka Dashboard ICS</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Full-Bleed Real Kalimantan Oil Palm Photographic Hero -->
+    <section id="top" class="hero-section">
+      <div class="hero-media">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Oil_palm_plantation_in_Indonesia.jpg/1280px-Oil_palm_plantation_in_Indonesia.jpg" onerror="this.onerror=null;this.src='assets/hero_palm.jpg';" alt="Perkebunan Kelapa Sawit Indonesia dari Udara" class="hero-img" />
+        <div class="hero-scrim"></div>
+      </div>
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <div class="hero-pill">Prototipe Pra-Pilot Kalimantan Timur • Acuan Perpres No. 16/2025</div>
+          <h1 class="hero-title">Transparansi Poligon &amp; Arsip ICS Sawit Rakyat Menuju Wajib ISPO 2029</h1>
+          <p class="hero-desc">
+            SawitTrace ID membantu koperasi sawit swadaya merapikan pemetaan poligon <em>offline-first</em>, mendeteksi tumpang tindih kawasan hutan, dan menyiapkan berkas <strong>siap e-STDB</strong> dengan biaya kolektif terjangkau.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-gold btn-lg" data-open-dash="overview">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5"/></svg>
+              <span>Masuk Dashboard Monitoring</span>
+            </button>
+            <button type="button" class="btn btn-glass btn-lg" data-open-dash="peta">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 5.5L7.5 3.5L12.5 5.5L17.5 3.5V14.5L12.5 16.5L7.5 14.5L2.5 16.5V5.5Z"/></svg>
+              <span>Jelajahi Peta Poligon</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overlapping Telemetry Impact Strip -->
+    <section class="container impact-float" aria-label="Indikator Utama Kalimantan Timur">
+      <div class="impact-grid">
+        <div class="impact-card">
+          <span class="impact-label">Koperasi Prioritas Kaltim</span>
+          <strong class="impact-val num">74 Unit</strong>
+          <span class="impact-src">Daftar pendampingan ISPO Disbun Kaltim</span>
+        </div>
+        <div class="impact-card">
+          <span class="impact-label">Luas Sawit Rakyat Kaltim</span>
+          <strong class="impact-val num">225–349 rb Ha</strong>
+          <span class="impact-src">Data BPS &amp; Dinas Perkebunan Kaltim</span>
+        </div>
+        <div class="impact-card">
+          <span class="impact-label">Estimasi Biaya Kolektif Y1</span>
+          <strong class="impact-val num">~Rp400 rb</strong>
+          <span class="impact-src">Per petani (Asumsi Base vs Rp4–6 jt mandiri)</span>
+        </div>
+        <div class="impact-card highlight">
+          <span class="impact-label">Tenggat Wajib ISPO Rakyat</span>
+          <strong class="impact-val num" id="portalCountdown">Mar 2029</strong>
+          <span class="impact-src">Mandat Perpres No. 16 Tahun 2025</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cluster Monitoring Cards (Tanamin Program-Card Rhythm with Real Photos + Progress Bars) -->
+    <section id="klaster" class="portal-section">
+      <div class="container">
+        <div class="sec-head-row">
+          <div>
+            <span class="sec-kicker">Monitoring Klaster Koperasi (Data Simulasi Pra-Pilot)</span>
+            <h2 class="sec-title">Pantau Kesiapan e-STDB &amp; Poligon Kebun di Kalimantan Timur</h2>
+            <p class="sec-sub">Pilih salah satu klaster contoh di bawah untuk langsung membuka dashboard monitoring, peta poligon satelit, arsip ICS, dan kartu QR petani.</p>
+          </div>
+          <div class="sec-head-actions">
+            <button type="button" class="btn btn-primary" id="btnPortalAddCluster">+ Buat Klaster Baru</button>
+            <button type="button" class="btn btn-outline" data-open-dash="overview">Lihat Semua di Dashboard</button>
+          </div>
+        </div>
+
+        <div class="cluster-grid" id="portalClusterGrid"></div>
+      </div>
+    </section>
+
+    <!-- 1 Jalur Lurus Workflow (Hybrid Ringan MVP) -->
+    <section id="alur" class="portal-section tinted">
+      <div class="container">
+        <div class="sec-head-center">
+          <span class="sec-kicker">Arsitektur 1 Jalur Lurus • Model Hybrid Ringan</span>
+          <h2 class="sec-title">Dirancang Realistis untuk Kebun Minim Sinyal &amp; Koperasi Mandiri</h2>
+          <p class="sec-sub">Pengurus koperasi dan surveyor bekerja lewat web &amp; QField; petani cukup scan Kartu QR tanpa perlu mengunduh aplikasi atau menghafal kata sandi.</p>
+        </div>
+
+        <div class="flow-grid">
+          <article class="flow-card">
+            <div class="flow-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>
+            </div>
+            <h3>Survei Offline (QField)</h3>
+            <p>Surveyor lokal merekam batas poligon kebun di area tanpa sinyal menggunakan QField/KoboToolbox standar terbuka (±30–40 Ha/hari).</p>
+          </article>
+          <article class="flow-card">
+            <div class="flow-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2V6Z"/><path d="M9 4v14M15 6v14"/></svg>
+            </div>
+            <h3>Cek Tumpang Tindih Hutan</h3>
+            <p>Poligon diunggah ke dashboard untuk mendeteksi potensi tumpang tindih kawasan hutan dan memberi flag verifikasi Dinas/BPN sejak awal.</p>
+          </article>
+          <article class="flow-card">
+            <div class="flow-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+            </div>
+            <h3>Arsip ICS Siap e-STDB</h3>
+            <p>Pengurus memantau kelengkapan KTP, SKT/SHM, dan skor kesiapan audit, lalu mengekspor paket GeoJSON/CSV siap unggah ke portal e-STDB.</p>
+          </article>
+          <article class="flow-card">
+            <div class="flow-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3v-3Zm4 4h3v3h-3v-3Z"/></svg>
+            </div>
+            <h3>Kartu QR Petani (Tanpa Login)</h3>
+            <p>Setiap persil terpetakan memiliki paspor QR digital yang dapat dibuka petani atau PKS lewat link WA untuk memeriksa status kebunnya.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact, Transparency & Official UN SDGs -->
+    <section id="dampak" class="portal-section">
+      <div class="container">
+        <div class="sdg-banner">
+          <div class="sdg-copy">
+            <span class="sec-kicker">Keberlanjutan &amp; Transparansi Pra-Pilot</span>
+            <h2 class="sec-title">Mendukung Target Pembangunan Berkelanjutan (SDGs)</h2>
+            <p class="sec-sub">SawitTrace ID bukan pengganti portal e-STDB pemerintah maupun lembaga sertifikasi ISPO — kami menjadi jembatan persiapan data bagi koperasi sawit swadaya agar legal, bebas deforestasi, dan siap menghadapi audit ISPO 2029.</p>
+            <div class="sdg-actions">
+              <button type="button" class="btn btn-primary" data-open-dash="overview">Buka Dashboard Sekarang</button>
+              <button type="button" class="btn btn-outline" data-open-dash="simulasi">Hitung Penghematan Koperasi</button>
+            </div>
+          </div>
+          <div class="sdg-badges">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/b/bd/Sustainable_Development_Goal_08DecentWork.svg" onerror="this.onerror=null;this.src='assets/sdg08.png';" alt="SDG 8 Pekerjaan Layak" width="84" height="84" />
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/65/Sustainable_Development_Goal_12ResponsibleConsumption.svg" onerror="this.onerror=null;this.src='assets/sdg12.png';" alt="SDG 12 Produksi Bertanggung Jawab" width="84" height="84" />
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Sustainable_Development_Goal_13Climate.svg" onerror="this.onerror=null;this.src='assets/sdg13.png';" alt="SDG 13 Penanganan Perubahan Iklim" width="84" height="84" />
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/0f/Sustainable_Development_Goal_15LifeOnLand.svg" onerror="this.onerror=null;this.src='assets/sdg15.png';" alt="SDG 15 Ekosistem Daratan" width="84" height="84" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="portal-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>SawitTrace ID</strong> • Prototipe Web Pra-Pilot Kalimantan Timur (Model Hybrid Ringan)
+        </div>
+        <div>
+          Sumber Fakta: Perpres No. 16/2025 • BPS &amp; Ditjenbun • Disbun Kaltim (74 Koperasi) • Foto: Wikimedia Commons &amp; ESA Sentinel-2
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =================================================================
+       MODE 2: FULL MONITORING DASHBOARD (DARK FOREST LEFT SIDEBAR)
+       ================================================================= -->
+  <div id="dashboardShell" class="dash-shell" hidden>
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" hidden></div>
+
+    <!-- Left Sidebar -->
+    <aside id="dashSidebar" class="sidebar" aria-label="Menu Dashboard ICS">
+      <div class="sidebar-top">
+        <a href="#portal" class="sidebar-brand" id="btnBackPortal">
+          <img src="assets/logo.svg" alt="SawitTrace ID" width="34" height="34" class="brand-logo" />
+          <div>
+            <strong>SawitTrace ID</strong>
+            <span>Dashboard ICS • Kaltim</span>
+          </div>
+        </a>
+        <button type="button" class="mobile-close-btn" id="btnCloseSidebar" aria-label="Tutup Menu">&times;</button>
+      </div>
+
+      <!-- Active Cooperative Cluster Switcher -->
+      <div class="sidebar-cluster-box">
+        <div class="sidebar-cluster-head">
+          <label for="clusterSelect">Klaster Koperasi Aktif</label>
+          <button type="button" class="sidebar-mini-btn" id="btnAddCluster" title="Tambah Klaster Baru">+ Klaster</button>
+        </div>
+        <select id="clusterSelect" class="sidebar-select"></select>
+        <div class="sidebar-cluster-actions">
+          <button type="button" class="sidebar-link-btn" id="btnEditCluster">Edit Klaster</button>
+          <button type="button" class="sidebar-link-btn danger" id="btnDeleteCluster">Hapus Klaster</button>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-group-label">MONITORING UTAMA</span>
+        <button class="side-btn active" data-view="overview" type="button">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="6" height="6" rx="1.2"/><rect x="11" y="3" width="6" height="6" rx="1.2"/><rect x="3" y="11" width="6" height="6" rx="1.2"/><rect x="11" y="11" width="6" height="6" rx="1.2"/></svg>
+          <span>Ringkasan Dashboard</span>
+        </button>
+        <button class="side-btn" data-view="peta" type="button">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2.5 5.5L7.5 3.5L12.5 5.5L17.5 3.5V14.5L12.5 16.5L7.5 14.5L2.5 16.5V5.5Z"/><path d="M7.5 3.5V14.5M12.5 5.5V16.5"/></svg>
+          <span>Peta Poligon GIS</span>
+        </button>
+        <button class="side-btn" data-view="ics" type="button">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="2.5" width="13" height="15" rx="2"/><path d="M7 7.5H13M7 11H13M7 14.5H10.5"/></svg>
+          <span>Arsip ICS &amp; Berkas</span>
+        </button>
+
+        <span class="sidebar-group-label">OPERASIONAL LAPANGAN</span>
+        <button class="side-btn" data-view="import" type="button">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 13V3.5M10 3.5L6.5 7M10 3.5L13.5 7"/><path d="M3.5 13.5V15.5C3.5 16.3 4.2 17 5 17H15C15.8 17 16.5 16.3 16.5 15.5V13.5"/></svg>
+          <span>Import QField Offline</span>
+          <span class="side-count" id="sideQueueBadge" hidden>0</span>
+        </button>
+        <button class="side-btn" data-view="kartu" type="button">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="5.5" height="5.5" rx="1"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1"/><path d="M11.5 11.5H14V14H11.5V11.5ZM15.5 14H17V17H14V15.5"/></svg>
+          <span>Kartu QR Petani</span>
+        </button>
+        <button class="side-btn" data-view="simulasi" type="button">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="2.5" width="13" height="15" rx="2"/><path d="M6.5 6.5H13.5M6.5 10.5H8.5M11.5 10.5H13.5M6.5 14H8.5M11.5 14H13.5"/></svg>
+          <span>Simulasi Biaya</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="offline-box">
+          <div class="offline-status-row">
+            <span class="status-dot" id="networkDot"></span>
+            <span id="networkLabel">Online • Cloud GIS</span>
+          </div>
+          <label class="offline-switch" for="offlineToggle">
+            <input type="checkbox" id="offlineToggle" />
+            <span class="switch-track"></span>
+            <span class="switch-text">Simulasi Offline Kebun</span>
+          </label>
+        </div>
+        <button type="button" class="side-portal-back" id="btnReturnPortal">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12.5 5L7.5 10L12.5 15"/></svg>
+          <span>Kembali ke Portal Publik</span>
+        </button>
+        <button type="button" class="side-reset-btn" id="btnResetDemo">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 10a6 6 0 1 0 1.5-3.95M4 4.5v3h3"/></svg>
+          <span>Reset Data Demo</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Content Area -->
+    <div class="dash-main">
+      <!-- Top Bar inside Dashboard -->
+      <header class="dash-topbar">
+        <div class="dash-topbar-left">
+          <button type="button" class="mobile-menu-btn" id="btnOpenSidebar" aria-label="Buka Menu">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5.5H17M3 10H17M3 14.5H17"/></svg>
+          </button>
+          <div>
+            <h1 class="dash-page-title" id="dashPageTitle">Ringkasan Dashboard</h1>
+            <span class="dash-page-sub" id="dashClusterSubtitle">Klaster KUD Rimba Lestari • Kutai Kartanegara (Data Demo Pra-Pilot)</span>
+          </div>
+        </div>
+        <div class="dash-topbar-right">
+          <span class="countdown-chip dark" id="ispoCountdown">Wajib ISPO Mar 2029</span>
+          <button class="btn btn-outline btn-sm" id="btnExportGeoJSON" type="button">Ekspor GeoJSON</button>
+          <button class="btn btn-primary btn-sm" id="btnQuickSync" type="button" hidden>Sinkronkan (<span id="quickSyncCount">0</span>)</button>
+        </div>
+      </header>
+
+      <div class="dash-body">
+        <!-- VIEW 0: RINGKASAN DASHBOARD (TANAMIN-GRADE TELEMETRY + CHARTS) -->
+        <section class="view-panel active" id="view-overview" aria-label="Ringkasan Monitoring">
+          <!-- 4 Primary Telemetry Cards -->
+          <div class="kpi-grid-4">
+            <div class="metric-card">
+              <div class="metric-head">
+                <span>Kesiapan e-STDB</span>
+                <span class="metric-badge ok" id="ovReadinessTag">Siap Unggah</span>
+              </div>
+              <strong class="metric-big num" id="kpiReadiness">0%</strong>
+              <span class="metric-sub" id="kpiReadyCount">0 / 0 persil lengkap</span>
+            </div>
+            <div class="metric-card">
+              <div class="metric-head">
+                <span>Luas Poligon Terpetakan</span>
+                <span class="metric-badge neutral">WGS84</span>
+              </div>
+              <strong class="metric-big num" id="kpiArea">0,00 Ha</strong>
+              <span class="metric-sub" id="ovTargetArea">Target klaster 300 Ha</span>
+            </div>
+            <div class="metric-card">
+              <div class="metric-head">
+                <span>Flag Kawasan Hutan</span>
+                <span class="metric-badge danger">Verifikasi Dinas</span>
+              </div>
+              <strong class="metric-big num val-danger" id="kpiFlags">0</strong>
+              <span class="metric-sub">Persil berbatasan zona hutan</span>
+            </div>
+            <div class="metric-card">
+              <div class="metric-head">
+                <span>Antrean Offline Lokal</span>
+                <span class="metric-badge warn">QField Queue</span>
+              </div>
+              <strong class="metric-big num val-amber" id="kpiQueue">0</strong>
+              <span class="metric-sub" id="kpiQueueHint">Semua data tersinkron</span>
+            </div>
+          </div>
+
+          <!-- Overview Analytics Row (Donut + Village Progress Bars + Cluster Banner) -->
+          <div class="overview-grid">
+            <div class="card-block">
+              <div class="card-head-inline">
+                <div>
+                  <h2 class="card-title">Komposisi Status Persil Kebun</h2>
+                  <p class="card-sub">Distribusi kelengkapan dokumen e-STDB &amp; verifikasi spasial klaster aktif.</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-goto="peta">Buka Peta</button>
+              </div>
+              <div class="donut-panel">
+                <svg id="overviewDonut" viewBox="0 0 180 180" class="donut-svg"></svg>
+                <div class="donut-legend" id="overviewDonutLegend"></div>
+              </div>
+            </div>
+
+            <div class="card-block">
+              <div class="card-head-inline">
+                <div>
+                  <h2 class="card-title">Progres Pemetaan per Desa</h2>
+                  <p class="card-sub">Persentase persil siap e-STDB berdasarkan wilayah desa di dalam klaster.</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-goto="ics">Detail Arsip</button>
+              </div>
+              <div class="village-bars" id="overviewVillageBars"></div>
+            </div>
+          </div>
+
+          <!-- Bottom Row: Visual Cluster Banner + Activity Log -->
+          <div class="overview-grid lower">
+            <div class="card-block cluster-hero-card">
+              <img id="ovClusterPhoto" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Perkebunan_kelapa_sawit_milik_rakyat_%281%29.JPG/960px-Perkebunan_kelapa_sawit_milik_rakyat_%281%29.JPG" onerror="this.onerror=null;this.src='assets/cluster_kukar.jpg';" alt="Foto Klaster Sawit Rakyat" class="ov-cluster-img" />
+              <div class="ov-cluster-info">
+                <span class="tag-pill" id="ovDistrictPill">Kutai Kartanegara, Kaltim</span>
+                <h3 id="ovClusterName">Klaster KUD Rimba Lestari</h3>
+                <p id="ovClusterDesc">Klaster sawit rakyat binaan pendampingan persiapan e-STDB &amp; audit ISPO 2029 dengan model pemetaan kolektif offline-first.</p>
+                <div class="ov-quick-actions">
+                  <button type="button" class="btn btn-primary btn-sm" data-goto="peta">Inspeksi Poligon</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-goto="import">+ Import Survei QField</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-goto="kartu">Cetak Kartu QR</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-block">
+              <h2 class="card-title">Log Aktivitas &amp; Pengingat Audit ICS</h2>
+              <div class="activity-list" id="overviewActivityList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 1: PETA POLIGON GIS -->
+        <section class="view-panel" id="view-peta" aria-label="Peta Poligon Kebun">
+          <div class="map-grid">
+            <div class="map-card">
+              <div class="map-toolbar">
+                <div class="map-legend">
+                  <span class="legend-item"><i class="dot dot-ok"></i> Siap e-STDB</span>
+                  <span class="legend-item"><i class="dot dot-warn"></i> Berkas Kurang</span>
+                  <span class="legend-item"><i class="dot dot-err"></i> Flag Hutan</span>
+                  <span class="legend-item"><i class="dot dot-forest"></i> Kawasan Hutan (Simulasi)</span>
+                </div>
+                <div class="map-controls">
+                  <button class="btn btn-primary btn-sm" id="btnStartDraw" type="button">+ Gambar Poligon</button>
+                  <button class="chip-btn active" id="btnLayerSat" type="button">Citra Satelit</button>
+                  <button class="chip-btn" id="btnLayerOffline" type="button">Vektor Offline</button>
+                </div>
+              </div>
+
+              <div class="draw-banner" id="drawBanner" hidden>
+                <div class="draw-info">
+                  <strong id="drawTitle">Mode Gambar Batas Kebun</strong>
+                  <span id="drawHint">Klik bebas di peta mengikuti bentuk lahan (minimal 3 titik).</span>
+                  <div class="draw-stats">
+                    <span>Titik: <strong id="drawPointCount">0</strong></span>
+                    <span>Estimasi Luas: <strong id="drawLiveArea">0,00 Ha</strong></span>
+                    <span class="draw-forest-tag" id="drawForestTag">Belum terbentuk</span>
+                  </div>
+                </div>
+                <div class="draw-actions">
+                  <button class="btn btn-outline btn-sm" id="btnDrawUndo" type="button">Undo</button>
+                  <button class="btn btn-primary btn-sm" id="btnDrawFinish" type="button" disabled>Selesai &amp; Simpan</button>
+                  <button class="btn btn-outline btn-sm" id="btnDrawCancel" type="button">Batal</button>
+                </div>
+              </div>
+
+              <div class="map-stage">
+                <div id="leafletMap" class="leaflet-canvas"></div>
+                <div id="offlineMapStage" class="offline-map-stage" hidden>
+                  <div class="offline-map-badge">Mode Peta Vektor Offline (Zero-Signal Ready)</div>
+                  <svg id="offlineSvgMap" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid meet"></svg>
+                </div>
+              </div>
+
+              <div class="map-footer-bar">
+                <span>Klik persil pada peta untuk memeriksa poligon, checklist berkas, dan paspor QR.</span>
+                <span class="mono" id="mapCoordReadout">-0.4920, 116.9520</span>
+              </div>
+            </div>
+
+            <aside class="inspector-card" id="parcelInspector" aria-label="Detail Persil Terpilih">
+              <div class="inspector-header">
+                <div>
+                  <span class="parcel-id mono" id="insId">ST-KUK-001</span>
+                  <h2 class="inspector-title" id="insFarmer">H. Supriadi (Demo)</h2>
+                  <p class="inspector-loc" id="insVillage">Sungai Meriam, Anggana, Kukar</p>
+                </div>
+                <span class="status-badge" id="insStatusBadge">Siap e-STDB</span>
+              </div>
+
+              <div class="inspector-metrics">
+                <div class="mini-stat">
+                  <span>Luas Poligon</span>
+                  <strong class="mono" id="insArea">2,45 Ha</strong>
+                </div>
+                <div class="mini-stat">
+                  <span>Alas Hak</span>
+                  <strong id="insLegal">SKT Desa</strong>
+                </div>
+                <div class="mini-stat">
+                  <span>Centroid</span>
+                  <strong class="mono" id="insCentroid">-0.490, 116.946</strong>
+                </div>
+              </div>
+
+              <div class="forest-alert" id="insForestAlert" hidden>
+                <strong>Flag Tumpang Tindih Kawasan Hutan</strong>
+                <p>Poligon terdeteksi menyentuh batas zona hutan (simulasi). <em>SawitTrace ID bukan penentu sengketa hukum</em> — persil diberi status <strong>Perlu Verifikasi Dinas / BPN</strong>.</p>
+              </div>
+
+              <div class="checklist-box">
+                <div class="checklist-head">
+                  <h3>Checklist Kesiapan e-STDB &amp; ICS</h3>
+                  <span class="mono" id="insDocProgress">4/4</span>
+                </div>
+                <div class="checklist-items" id="insChecklist"></div>
+              </div>
+
+              <div class="inspector-actions">
+                <div class="inspector-btn-row">
+                  <button class="btn btn-outline btn-sm" id="btnEditParcel" type="button">Edit Data</button>
+                  <button class="btn btn-outline btn-sm" id="btnRedrawParcel" type="button">Ubah Poligon</button>
+                  <button class="btn btn-danger-outline btn-sm" id="btnDeleteParcel" type="button">Hapus</button>
+                </div>
+                <button class="btn btn-primary" id="btnOpenFarmerCard" type="button">Buka Kartu QR Petani</button>
+                <button class="btn btn-outline" id="btnDownloadSingleGeo" type="button">Unduh GeoJSON Persil</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- VIEW 2: ARSIP ICS -->
+        <section class="view-panel" id="view-ics" aria-label="Arsip ICS &amp; Kelengkapan Dokumen">
+          <div class="panel-header-row">
+            <div>
+              <h2 class="section-title">Manajemen Arsip ICS &amp; Pra-Audit ISPO</h2>
+              <p class="section-desc">Pantau kelengkapan KTP, surat lahan (SKT/SHM), validitas poligon, dan status verifikasi hutan seluruh anggota klaster.</p>
+            </div>
+            <div class="panel-tools">
+              <input type="search" id="icsSearch" class="search-input" placeholder="Cari ID, nama, atau desa..." />
+              <select id="icsFilter" class="select-input" aria-label="Filter status">
+                <option value="all">Semua Status</option>
+                <option value="ready">Siap e-STDB</option>
+                <option value="pending">Berkas Kurang</option>
+                <option value="flag">Flag Verifikasi Dinas</option>
+              </select>
+              <button class="btn btn-primary btn-sm" id="btnAddParcelIcs" type="button">+ Tambah Persil</button>
+              <button class="btn btn-outline btn-sm" id="btnExportCSV" type="button">Ekspor CSV ICS</button>
+            </div>
+          </div>
+
+          <div class="readiness-banner">
+            <div class="readiness-info">
+              <span class="readiness-label">Skor Kesiapan Klaster Menuju e-STDB &amp; Audit ISPO</span>
+              <strong class="readiness-pct mono" id="icsBarPct">0%</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="icsBarFill" style="width:0%"></div>
+            </div>
+            <div class="readiness-breakdown" id="icsBreakdownText"></div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID Persil</th>
+                  <th>Pekebun &amp; Lokasi</th>
+                  <th>Luas (Ha)</th>
+                  <th>Poligon GPS</th>
+                  <th>KTP &amp; Alas Hak</th>
+                  <th>Cek Hutan</th>
+                  <th>Status e-STDB</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="icsTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- VIEW 3: IMPORT QFIELD OFFLINE -->
+        <section class="view-panel" id="view-import" aria-label="Import Survei QField Offline">
+          <div class="import-layout">
+            <div class="card-block">
+              <h2 class="section-title">Import Poligon Survei QField / KoboToolbox</h2>
+              <p class="section-desc">Unggah file <code>.geojson</code> hasil survei lapangan tanpa sinyal untuk validasi luas dan deteksi tumpang tindih hutan secara otomatis.</p>
+
+              <div class="dropzone" id="geoDropzone">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 16V4M12 4L7.5 8.5M12 4L16.5 8.5"/><path d="M4 17V19C4 20.1 4.9 21 6 21H18C19.1 21 20 20.1 20 19V17"/></svg>
+                <strong>Tarik file <code>.geojson</code> ke sini</strong>
+                <span>atau klik untuk memilih file dari perangkat</span>
+                <input type="file" id="geoFileInput" accept=".geojson,.json" hidden />
+              </div>
+
+              <div class="sample-import-bar">
+                <span>Uji cepat tanpa file sendiri:</span>
+                <div class="sample-btns">
+                  <button class="btn btn-primary btn-sm" id="btnLoadValidGeo" type="button">+ Sampel Persil Valid</button>
+                  <button class="btn btn-outline btn-sm" id="btnLoadFlagGeo" type="button">+ Sampel Overlap Hutan</button>
+                </div>
+              </div>
+
+              <div class="import-result" id="importResult" hidden></div>
+            </div>
+
+            <div class="card-block">
+              <h2 class="section-title">Input Lapangan Cepat (Uji Antrean Offline)</h2>
+              <p class="section-desc">Aktifkan <strong>Simulasi Offline Kebun</strong> di sidebar kiri bawah, lalu simpan persil baru untuk melihat penyimpanan lokal (<code>localStorage</code>).</p>
+
+              <form id="offlineParcelForm" class="parcel-form">
+                <div class="form-row">
+                  <label><span>Nama Pekebun (Contoh)</span><input type="text" id="fFarmer" required placeholder="Misal: Ahmad Yani" /></label>
+                  <label><span>Desa / Kecamatan</span><input type="text" id="fVillage" required placeholder="Misal: Samboja, Kukar" /></label>
+                </div>
+                <div class="form-row">
+                  <label><span>Luas (Ha)</span><input type="number" id="fArea" step="0.1" min="0.2" max="24.9" value="2.0" required /></label>
+                  <label><span>Alas Hak Lahan</span>
+                    <select id="fLegal">
+                      <option value="SHM">SHM (Sertifikat Hak Milik)</option>
+                      <option value="SKT Desa">SKT / Surat Keterangan Tanah</option>
+                      <option value="Belum Lengkap">Belum Lengkap (Pending)</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="form-row">
+                  <label><span>Zona Simulasi</span>
+                    <select id="fZone">
+                      <option value="apl">Area APL Aman (Bebas Hutan)</option>
+                      <option value="forest">Overlap Zona Hutan (Test Flag)</option>
+                    </select>
+                  </label>
+                  <label><span>Tahun Tanam</span><input type="number" id="fYear" min="1995" max="2026" value="2016" /></label>
+                </div>
+                <button class="btn btn-primary" type="submit">Simpan Hasil Survei Persil</button>
+              </form>
+
+              <div class="offline-queue-box">
+                <div class="queue-head">
+                  <strong>Antrean Sinkronisasi Lokal (<span id="queueCountText">0</span>)</strong>
+                  <button class="btn btn-outline btn-sm" id="btnSyncAllPanel" type="button">Sinkronkan Sekarang</button>
+                </div>
+                <div id="queueList" class="queue-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: KARTU QR PETANI -->
+        <section class="view-panel" id="view-kartu" aria-label="Kartu QR ID Kebun Petani">
+          <div class="passport-layout">
+            <div class="passport-controls card-block">
+              <span class="tag-pill">Model Hybrid Ringan — Tanpa Login / Password</span>
+              <h2 class="section-title">Kartu QR ID Kebun Petani</h2>
+              <p class="section-desc">Petani cukup membuka tautan WhatsApp atau memindai QR Code pada kartu ini untuk melihat peta poligon dan status kelengkapan e-STDB kebunnya.</p>
+
+              <label class="select-stack">
+                <span>Pilih Persil Kebun:</span>
+                <select id="passportParcelSelect" class="select-input"></select>
+              </label>
+
+              <div class="share-link-box">
+                <span class="share-label">Tautan Publik Read-Only:</span>
+                <div class="share-row">
+                  <input type="text" id="passportShareUrl" class="mono share-input" readonly />
+                  <button class="btn btn-outline btn-sm" id="btnCopyShare" type="button">Salin Link</button>
+                </div>
+              </div>
+
+              <div class="passport-btn-row">
+                <button class="btn btn-primary" id="btnPrintPassport" type="button">Cetak / Simpan PDF Kartu</button>
+                <button class="btn btn-outline" id="btnBackToMap" type="button">Lihat Lokasi di Peta</button>
+              </div>
+
+              <div class="honest-box">
+                <strong>Kepatuhan UU PDP:</strong>
+                <p>Kartu QR publik hanya menampilkan kode persil, luas, status bebas hutan, dan progres berkas — NIK/KTP asli tetap terenkripsi di dashboard internal koperasi.</p>
+              </div>
+            </div>
+
+            <div class="passport-preview-wrap">
+              <article class="passport-card" id="printablePassport">
+                <div class="pc-top">
+                  <div class="pc-brand">
+                    <img src="assets/logo.svg" alt="SawitTrace ID" width="32" height="32" />
+                    <div>
+                      <strong>SawitTrace ID</strong>
+                      <span>Paspor Digital Kebun Sawit Rakyat</span>
+                    </div>
+                  </div>
+                  <span class="pc-badge" id="pcBadge">SIAP e-STDB</span>
+                </div>
+
+                <div class="pc-main">
+                  <div class="pc-meta">
+                    <span class="pc-id mono" id="pcId">ST-KUK-001</span>
+                    <h3 class="pc-name" id="pcFarmer">H. Supriadi (Demo)</h3>
+                    <p class="pc-loc" id="pcLoc">Sungai Meriam, Anggana, Kukar • Kaltim</p>
+                  </div>
+                  <div class="pc-qr-frame">
+                    <div id="pcQrSvg"></div>
+                    <span class="mono">SCAN VERIFIKASI</span>
+                  </div>
+                </div>
+
+                <div class="pc-grid">
+                  <div><span>Luas Poligon</span><strong class="mono" id="pcArea">2,45 Ha</strong></div>
+                  <div><span>Centroid GPS</span><strong class="mono" id="pcGps">-0.4903, 116.9456</strong></div>
+                  <div><span>Alas Hak</span><strong id="pcLegal">SKT Desa</strong></div>
+                  <div><span>Cek Kawasan Hutan</span><strong id="pcForest">Bebas Hutan (APL)</strong></div>
+                </div>
+
+                <div class="pc-poly-strip">
+                  <svg id="pcMiniPoly" viewBox="0 0 180 74" class="pc-mini-svg"></svg>
+                  <div class="pc-progress-col">
+                    <div class="pc-prog-head">
+                      <span>Kelengkapan e-STDB / ISPO</span>
+                      <strong class="mono" id="pcPct">100%</strong>
+                    </div>
+                    <div class="progress-track sm"><div class="progress-fill" id="pcProgFill" style="width:100%"></div></div>
+                    <p class="pc-prog-note" id="pcNote"></p>
+                  </div>
+                </div>
+
+                <div class="pc-foot">
+                  <span id="pcCoopFoot">Klaster KUD Rimba Lestari • Perpres No. 16/2025</span>
+                  <span class="mono">Verifikasi: Des 2026</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: SIMULASI BIAYA -->
+        <section class="view-panel" id="view-simulasi" aria-label="Simulasi Biaya Kolektif">
+          <div class="calc-layout">
+            <div class="card-block">
+              <span class="tag-pill">Transparansi Model Bisnis (Asumsi Base Case)</span>
+              <h2 class="section-title">Kalkulator Penghematan Kolektif Koperasi</h2>
+              <p class="section-desc">Bandingkan skema patungan persiapan e-STDB &amp; ICS di <strong>SawitTrace ID</strong> terhadap biaya proses mandiri (kajian sentra sawit Rp4–6 jt/petani).</p>
+
+              <div class="slider-group">
+                <div class="slider-label">
+                  <label for="inputHa">Total Luas Kebun Koperasi (Ha)</label>
+                  <div class="calc-num-wrap">
+                    <input type="number" id="inputHa" class="calc-num-input" min="0" max="50000" step="1" value="300" />
+                    <span class="calc-unit">Ha</span>
+                  </div>
+                </div>
+                <input type="range" id="rangeHa" min="0" max="1000" step="10" value="300" />
+                <div class="slider-ticks"><span>0 Ha</span><span>500 Ha</span><span>1.000 Ha (bisa ketik bebas)</span></div>
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-label">
+                  <label for="inputFarmers">Jumlah Anggota Petani</label>
+                  <div class="calc-num-wrap">
+                    <input type="number" id="inputFarmers" class="calc-num-input" min="0" max="25000" step="1" value="150" />
+                    <span class="calc-unit">Petani</span>
+                  </div>
+                </div>
+                <input type="range" id="rangeFarmers" min="0" max="500" step="5" value="150" />
+                <div class="slider-ticks"><span>0</span><span>250</span><span>500 Petani (bisa ketik bebas)</span></div>
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-label">
+                  <label for="inputCofund">Skema Co-Funding PKS / BPDPKS (%)</label>
+                  <div class="calc-num-wrap">
+                    <input type="number" id="inputCofund" class="calc-num-input" min="0" max="100" step="1" value="0" />
+                    <span class="calc-unit">%</span>
+                  </div>
+                </div>
+                <div class="cofund-pills">
+                  <button class="chip-btn active" data-cofund="0" type="button">0% Koperasi Penuh</button>
+                  <button class="chip-btn" data-cofund="30" type="button">30% Co-Funding PKS</button>
+                  <button class="chip-btn" data-cofund="50" type="button">50% Co-Funding PKS/BPDPKS</button>
+                  <button class="chip-btn" id="btnCalcResetZero" type="button">Set ke 0</button>
+                </div>
+              </div>
+
+              <div class="honest-box">
+                <strong>Catatan Transparansi:</strong>
+                <p>Tarif onboarding (Rp120 rb/Ha), SaaS ICS (Rp50 rb/Ha/thn), dan pra-audit (Rp9 jt/thn) adalah <em>asumsi Base Case pra-pilot</em> tahap persiapan digital (belum termasuk biaya auditor eksternal ISPO).</p>
+              </div>
+            </div>
+
+            <div class="card-block calc-output">
+              <h3 class="sub-heading">Rincian Estimasi Biaya Tahun Pertama</h3>
+              <div class="ledger">
+                <div class="ledger-row"><span>Onboarding Poligon &amp; Setup ICS (Rp120 rb/Ha)</span><strong class="mono" id="outOnboard">Rp36.000.000</strong></div>
+                <div class="ledger-row"><span>Langganan SaaS ICS Digital (Rp50 rb/Ha/thn)</span><strong class="mono" id="outSaas">Rp15.000.000</strong></div>
+                <div class="ledger-row"><span>Pendampingan Pra-Audit e-STDB/ISPO</span><strong class="mono" id="outAudit">Rp9.000.000</strong></div>
+                <div class="ledger-row total"><span>Total Paket Koperasi (Tahun 1)</span><strong class="mono" id="outTotalY1">Rp60.000.000</strong></div>
+                <div class="ledger-row subtle"><span>Biaya Tahunan Tahun Ke-2+ (Recurring)</span><strong class="mono" id="outRecur">Rp24.000.000 / thn</strong></div>
+              </div>
+
+              <div class="saving-highlight">
+                <div class="saving-col">
+                  <span>Beban Petani (Setelah Co-Funding)</span>
+                  <strong class="num big-num" id="outPerFarmer">Rp400.000</strong>
+                  <small id="outPerFarmerSub">per petani di Y1 (<span id="outRecurFarmer">Rp160.000</span>/thn di Y2+)</small>
+                </div>
+                <div class="saving-col accent">
+                  <span>Penghematan vs Mandiri Penuh</span>
+                  <strong class="num big-num" id="outSavingsPct">~92%</strong>
+                  <small id="outSavingsSub">Dibanding beban mandiri Rp4–6 jt/petani</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- MODAL: CREATE / EDIT PARCEL (FULL CRUD) -->
+  <div class="modal-overlay" id="parcelModal" role="dialog" aria-modal="true" aria-labelledby="parcelModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="tag-pill" id="parcelModalBadge">Tambah Persil Kebun</span>
+          <h2 class="modal-title" id="parcelModalTitle">Data Persil &amp; Kelengkapan ICS</h2>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseParcelModal" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="parcelCrudForm" class="modal-form">
+        <div class="modal-geo-summary" id="modalGeoSummary"></div>
+        <div class="form-row">
+          <label><span>Nama Pekebun</span><input type="text" id="mFarmer" required placeholder="Misal: H. Mulyadi" /></label>
+          <label><span>Desa / Kampung</span><input type="text" id="mVillage" required placeholder="Misal: Sungai Meriam" /></label>
+        </div>
+        <div class="form-row">
+          <label><span>Luas Poligon (Ha)</span><input type="number" id="mArea" step="0.01" min="0.1" max="24.99" required /></label>
+          <label><span>Tahun Tanam</span><input type="number" id="mYear" min="1990" max="2026" value="2016" required /></label>
+        </div>
+        <div class="form-row">
+          <label><span>Alas Hak Lahan</span>
+            <select id="mLegal">
+              <option value="SHM">SHM (Sertifikat Hak Milik)</option>
+              <option value="SKT Desa">SKT / Surat Keterangan Tanah</option>
+              <option value="Belum Lengkap">Belum Lengkap (Pending)</option>
+            </select>
+          </label>
+          <label><span>Status Poligon</span>
+            <input type="text" id="mPolyMeta" readonly class="readonly-input" value="Poligon multi-titik WGS84" />
+          </label>
+        </div>
+        <div class="modal-checks">
+          <span class="modal-checks-title">Checklist Dokumen Pra-eSTDB</span>
+          <div class="modal-checks-grid">
+            <label class="mcheck"><input type="checkbox" id="mDocPoly" checked /> <span>Poligon GPS Valid</span></label>
+            <label class="mcheck"><input type="checkbox" id="mDocKtp" checked /> <span>KTP/KK Terarsip</span></label>
+            <label class="mcheck"><input type="checkbox" id="mDocLand" checked /> <span>Alas Hak Lengkap</span></label>
+            <label class="mcheck"><input type="checkbox" id="mDocForest" checked /> <span>Bebas Kawasan Hutan</span></label>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline btn-sm" id="btnModalDrawOnMap">Gambar Ulang di Peta</button>
+          <div class="modal-foot-right">
+            <button type="button" class="btn btn-outline" id="btnCancelParcelModal">Batal</button>
+            <button type="submit" class="btn btn-primary" id="btnSaveParcelModal">Simpan Persil</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CREATE / EDIT CLUSTER -->
+  <div class="modal-overlay" id="clusterModal" role="dialog" aria-modal="true" aria-labelledby="clusterModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="tag-pill" id="clusterModalBadge">Tambah Klaster Koperasi</span>
+          <h2 class="modal-title" id="clusterModalTitle">Buat Klaster Koperasi Baru</h2>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseClusterModal" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="clusterCrudForm" class="modal-form">
+        <div class="form-row">
+          <label><span>Nama Klaster / Koperasi</span><input type="text" id="cName" required placeholder="Misal: Klaster KUD Tunas Sawit" /></label>
+          <label><span>Kode Klaster</span><input type="text" id="cCode" required placeholder="Misal: ID-PPU-005" /></label>
+        </div>
+        <div class="form-row">
+          <label><span>Wilayah Kabupaten (Kaltim)</span>
+            <select id="cRegion">
+              <option value="kukar">Kutai Kartanegara, Kaltim</option>
+              <option value="paser">Kabupaten Paser, Kaltim</option>
+              <option value="kutim">Kutai Timur, Kaltim</option>
+              <option value="berau">Kabupaten Berau, Kaltim</option>
+              <option value="ppu">Penajam Paser Utara (PPU), Kaltim</option>
+            </select>
+          </label>
+          <label><span>Target Luas Klaster (Ha)</span><input type="number" id="cTargetHa" min="1" max="50000" step="1" value="300" required /></label>
+        </div>
+        <label><span>Deskripsi Singkat Klaster</span><input type="text" id="cDesc" required placeholder="Misal: Koperasi sawit swadaya tahap pendataan poligon e-STDB &amp; persiapan ISPO 2029." /></label>
+        <div class="modal-checks" id="cSeedWrap">
+          <span class="modal-checks-title">Data Persil Awal Klaster Baru</span>
+          <div class="modal-checks-grid">
+            <label class="mcheck"><input type="radio" name="cSeedMode" value="empty" checked /> <span>Mulai kosong (0 persil, gambar sendiri)</span></label>
+            <label class="mcheck"><input type="radio" name="cSeedMode" value="sample" /> <span>Isi 2 persil contoh organik</span></label>
+          </div>
+        </div>
+        <div class="modal-foot end">
+          <button type="button" class="btn btn-outline" id="btnCancelClusterModal">Batal</button>
+          <button type="submit" class="btn btn-primary" id="btnSaveClusterModal">Simpan Klaster</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIRM DELETE / RESET -->
+  <div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" hidden>
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <h2 class="modal-title" id="confirmTitle">Konfirmasi Hapus Persil</h2>
+        <button type="button" class="modal-close" id="btnCloseConfirm" aria-label="Tutup">&times;</button>
+      </div>
+      <p class="confirm-desc" id="confirmDesc">Apakah Anda yakin ingin menghapus persil ini?</p>
+      <div class="modal-foot end">
+        <button type="button" class="btn btn-outline" id="btnCancelConfirm">Batal</button>
+        <button type="button" class="btn btn-danger" id="btnOkConfirm">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
