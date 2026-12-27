@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SawitTrace ID — Portal Transparansi &amp; Dashboard ICS Sawit Rakyat Kaltim</title>
-  <meta name="description" content="Platform pemetaan poligon offline-first, monitoring keterlacakan kebun, dan manajemen ICS digital siap e-STDB &amp; wajib ISPO 2029 di Kalimantan Timur." />
+  <title>SawitTrace ID — Peta Kebun &amp; Ketelusuran Sawit Rakyat Kaltim</title>
+  <meta name="description" content="Platform pemetaan batas kebun tanpa sinyal, cek kawasan hutan, dan arsip digital koperasi sawit rakyat di Kalimantan Timur." />
   <link rel="icon" type="image/png" href="assets/logo_badge.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -48,10 +48,10 @@
       </div>
       <div class="container hero-content">
         <div class="hero-copy">
-          <div class="hero-pill">Kalimantan Timur • Acuan Perpres No. 16/2025</div>
-          <h1 class="hero-title">Transparansi Poligon &amp; Arsip ICS Sawit Rakyat Menuju Wajib ISPO 2029</h1>
+          <div class="hero-pill">Kalimantan Timur • Peta Kebun &amp; Ketelusuran Sawit Rakyat</div>
+          <h1 class="hero-title">Jejak Kebun Jelas, Petani Sawit Naik Kelas</h1>
           <p class="hero-desc">
-            SawitTrace ID membantu koperasi sawit swadaya merapikan pemetaan poligon <em>offline-first</em>, mendeteksi tumpang tindih kawasan hutan, dan menyiapkan berkas <strong>siap e-STDB</strong> secara kolektif.
+            SawitTrace ID membantu koperasi sawit rakyat memetakan batas kebun secara akurat meski tanpa sinyal, memeriksa tumpang tindih hutan sejak dini, dan merapikan berkas <strong>siap e-STDB</strong> secara gotong royong.
           </p>
           <div class="hero-actions">
             <button type="button" class="btn btn-gold btn-lg" data-open-dash="overview">
@@ -81,14 +81,14 @@
           <span class="impact-src">Ekspor GeoJSON &amp; CSV siap e-STDB</span>
         </div>
         <div class="impact-card">
-          <span class="impact-label">Survei Lapangan Kebun</span>
-          <strong class="impact-val num">Offline-First</strong>
-          <span class="impact-src">Terintegrasi QField &amp; KoboToolbox</span>
+          <span class="impact-label">Survei Lapangan</span>
+          <strong class="impact-val num">Tanpa Sinyal</strong>
+          <span class="impact-src">Lancar lewat QField &amp; KoboToolbox</span>
         </div>
         <div class="impact-card highlight">
-          <span class="impact-label">Tenggat Wajib ISPO Rakyat</span>
+          <span class="impact-label">Target Sertifikasi ISPO</span>
           <strong class="impact-val num" id="portalCountdown">Mar 2029</strong>
-          <span class="impact-src">Mandat Perpres No. 16 Tahun 2025</span>
+          <span class="impact-src">Pendampingan kesiapan kebun pekebun rakyat</span>
         </div>
       </div>
     </section>
@@ -161,7 +161,7 @@
           <div class="sdg-copy">
             <span class="sec-kicker">Keberlanjutan &amp; Tata Kelola</span>
             <h2 class="sec-title">Mendukung Target Pembangunan Berkelanjutan (SDGs)</h2>
-            <p class="sec-sub">SawitTrace ID menjembatani koperasi sawit swadaya dalam menyiapkan data poligon dan arsip ICS secara rapi agar legal, bebas deforestasi, dan siap menghadapi e-STDB serta audit ISPO 2029.</p>
+            <p class="sec-sub">SawitTrace ID mendampingi koperasi sawit rakyat merapikan peta kebun dan arsip anggota agar asal buah jelas, bebas kawasan hutan, dan siap melangkah menuju sertifikasi berkelanjutan.</p>
             <div class="sdg-actions">
               <button type="button" class="btn btn-primary" data-open-dash="overview">Buka Dashboard Sekarang</button>
               <button type="button" class="btn btn-outline" data-open-dash="simulasi">Hitung Estimasi Koperasi</button>
@@ -180,10 +180,10 @@
     <footer class="portal-footer">
       <div class="container footer-inner">
         <div>
-          <strong>SawitTrace ID</strong> — Platform Pemetaan Poligon &amp; Manajemen ICS Sawit Rakyat
+          <strong>SawitTrace ID</strong> — Jejak Kebun Jelas, Petani Sawit Naik Kelas
         </div>
         <div>
-          Kalimantan Timur • Standar e-STDB &amp; Perpres No. 16/2025
+          Kalimantan Timur • Platform Ketelusuran Sawit Rakyat
         </div>
       </div>
     </footer>
@@ -290,7 +290,7 @@
           </div>
         </div>
         <div class="dash-topbar-right">
-          <span class="countdown-chip dark" id="ispoCountdown">Wajib ISPO Mar 2029</span>
+          <span class="countdown-chip dark" id="ispoCountdown">Aktif • Siap e-STDB</span>
           <button class="btn btn-outline btn-sm" id="btnExportGeoJSON" type="button">Ekspor GeoJSON</button>
           <button class="btn btn-primary btn-sm" id="btnQuickSync" type="button" hidden>Sinkronkan (<span id="quickSyncCount">0</span>)</button>
         </div>
@@ -370,7 +370,7 @@
               <div class="ov-cluster-info">
                 <span class="tag-pill" id="ovDistrictPill">Kutai Kartanegara, Kaltim</span>
                 <h3 id="ovClusterName">Klaster KUD Rimba Lestari</h3>
-                <p id="ovClusterDesc">Klaster sawit rakyat binaan pendampingan persiapan e-STDB &amp; audit ISPO 2029 dengan model pemetaan kolektif offline-first.</p>
+                <p id="ovClusterDesc">Klaster koperasi sawit rakyat yang memetakan batas kebun bersama dan menata arsip digital anggota agar siap e-STDB.</p>
                 <div class="ov-quick-actions">
                   <button type="button" class="btn btn-primary btn-sm" data-goto="peta">Inspeksi Poligon</button>
                   <button type="button" class="btn btn-outline btn-sm" data-goto="import">+ Import Survei QField</button>
@@ -680,7 +680,7 @@
                 </div>
 
                 <div class="pc-foot">
-                  <span id="pcCoopFoot">Klaster KUD Rimba Lestari • Perpres No. 16/2025</span>
+                  <span id="pcCoopFoot">Klaster KUD Rimba Lestari • Paspor Digital SawitTrace</span>
                   <span class="mono">Verifikasi: Des 2026</span>
                 </div>
               </article>
@@ -738,7 +738,7 @@
 
               <div class="honest-box">
                 <strong>Catatan Estimasi:</strong>
-                <p>Nominal pada simulasi ini merupakan acuan perencanaan awal koperasi untuk tahap persiapan pemetaan &amp; ICS digital (belum termasuk biaya auditor eksternal ISPO) dan dapat disesuaikan di lapangan.</p>
+                <p>Nominal pada simulasi ini merupakan perkiraan biaya awal koperasi untuk pemetaan kebun dan penataan arsip digital (di luar biaya auditor resmi) dan dapat disesuaikan dengan kondisi lapangan.</p>
               </div>
             </div>
 
@@ -852,7 +852,7 @@
           </label>
           <label><span>Target Luas Klaster (Ha)</span><input type="number" id="cTargetHa" min="1" max="50000" step="1" value="300" required /></label>
         </div>
-        <label><span>Deskripsi Singkat Klaster</span><input type="text" id="cDesc" required placeholder="Misal: Koperasi sawit swadaya tahap pendataan poligon e-STDB &amp; persiapan ISPO 2029." /></label>
+        <label><span>Deskripsi Singkat Klaster</span><input type="text" id="cDesc" required placeholder="Misal: Koperasi sawit rakyat tahap pendataan peta kebun dan arsip anggota siap e-STDB." /></label>
         <div class="modal-checks" id="cSeedWrap">
           <span class="modal-checks-title">Data Persil Awal Klaster Baru</span>
           <div class="modal-checks-grid">

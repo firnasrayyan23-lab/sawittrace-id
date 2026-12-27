@@ -18,7 +18,7 @@ const DEFAULT_CLUSTERS = [
     targetHa: 300,
     center: [-0.278, 116.772],
     forestZone: [[-0.2724, 116.776], [-0.272, 116.7808], [-0.2732, 116.7852], [-0.2768, 116.7864], [-0.2808, 116.7856], [-0.2834, 116.7828], [-0.2828, 116.7782], [-0.28, 116.7766], [-0.277, 116.7754], [-0.2744, 116.7762]],
-    desc: "Klaster sawit swadaya Kecamatan Muara Kaman dalam pendampingan pemetaan poligon e-STDB dan arsip ICS menuju wajib ISPO 2029.",
+    desc: "Klaster sawit rakyat Kecamatan Muara Kaman yang memetakan batas kebun bersama dan menata arsip digital anggota siap e-STDB.",
     parcels: [
       {"id": "ST-KUK-001", "farmer": "H. Supriadi", "village": "Benua Puhun", "areaHa": 2.53, "legalType": "SKT Desa", "plantYear": 2014, "forestOverlap": false, "docs": {"polygon": true, "ktp": true, "landDoc": true, "noForest": true}, "coords": [[-0.27544, 116.76625], [-0.27504, 116.76588], [-0.27538, 116.76527], [-0.27585, 116.76492], [-0.27644, 116.76467], [-0.27677, 116.76509], [-0.27685, 116.76566], [-0.2764, 116.76615], [-0.27586, 116.76656]]},
       {"id": "ST-KUK-002", "farmer": "Siti Rahmawati", "village": "Benua Puhun", "areaHa": 1.93, "legalType": "SHM", "plantYear": 2016, "forestOverlap": false, "docs": {"polygon": true, "ktp": true, "landDoc": true, "noForest": true}, "coords": [[-0.27526, 116.76883], [-0.27555, 116.7684], [-0.276, 116.76817], [-0.27657, 116.76803], [-0.27694, 116.76838], [-0.27706, 116.76882], [-0.27665, 116.76915], [-0.27614, 116.76942], [-0.27568, 116.76915]]},
@@ -40,7 +40,7 @@ const DEFAULT_CLUSTERS = [
     targetHa: 260,
     center: [-1.452, 116.385],
     forestZone: [[-1.4464, 116.389], [-1.446, 116.3938], [-1.4472, 116.3982], [-1.4508, 116.3994], [-1.4548, 116.3986], [-1.4574, 116.3958], [-1.4568, 116.3912], [-1.454, 116.3896], [-1.451, 116.3884], [-1.4484, 116.3892]],
-    desc: "Sentra pekebun sawit rakyat koridor Long Kali–Long Ikis dengan progres kelengkapan SHM/SKT tinggi menuju audit ISPO.",
+    desc: "Sentra pekebun sawit rakyat koridor Long Kali–Long Ikis dengan kelengkapan dokumen SHM/SKT tinggi siap sertifikasi berkelanjutan.",
     parcels: [
       {"id": "ST-PSR-001", "farmer": "Slamet Riyadi", "village": "Mendik", "areaHa": 2.71, "legalType": "SHM", "plantYear": 2014, "forestOverlap": false, "docs": {"polygon": true, "ktp": true, "landDoc": true, "noForest": true}, "coords": [[-1.44907, 116.37878], [-1.4495, 116.37833], [-1.45006, 116.37814], [-1.45076, 116.37808], [-1.45112, 116.37856], [-1.45119, 116.3791], [-1.45064, 116.37941], [-1.44999, 116.37963], [-1.44951, 116.37923]]},
       {"id": "ST-PSR-002", "farmer": "Dewi Sartika", "village": "Mendik", "areaHa": 2.19, "legalType": "SHM", "plantYear": 2015, "forestOverlap": false, "docs": {"polygon": true, "ktp": true, "landDoc": true, "noForest": true}, "coords": [[-1.44978, 116.38144], [-1.45022, 116.38131], [-1.45077, 116.38133], [-1.45112, 116.38186], [-1.45123, 116.38241], [-1.45082, 116.38267], [-1.45033, 116.38282], [-1.44989, 116.38236], [-1.44948, 116.38185]]},
@@ -59,7 +59,7 @@ const DEFAULT_CLUSTERS = [
     targetHa: 320,
     center: [1.142, 116.868],
     forestZone: [[1.1476, 116.872], [1.148, 116.8768], [1.1468, 116.8812], [1.1432, 116.8824], [1.1392, 116.8816], [1.1366, 116.8788], [1.1372, 116.8742], [1.14, 116.8726], [1.143, 116.8714], [1.1456, 116.8722]],
-    desc: "Pemetaan poligon kebun sawit rakyat wilayah Muara Wahau–Kongbeng untuk pemisahan persil APL dan kawasan hutan sebelum pendaftaran e-STDB.",
+    desc: "Pemetaan kebun sawit rakyat wilayah Muara Wahau–Kongbeng untuk memisahkan lahan APL dan kawasan hutan sebelum pendaftaran e-STDB.",
     parcels: [
       {"id": "ST-KTM-001", "farmer": "Yusuf Effendi", "village": "Miau Baru", "areaHa": 3.17, "legalType": "SHM", "plantYear": 2015, "forestOverlap": false, "docs": {"polygon": true, "ktp": true, "landDoc": true, "noForest": true}, "coords": [[1.14443, 116.86082], [1.14389, 116.86075], [1.14323, 116.86088], [1.14292, 116.86157], [1.14289, 116.86224], [1.14342, 116.86248], [1.14404, 116.86256], [1.14447, 116.86193], [1.14486, 116.86125]]},
       {"id": "ST-KTM-002", "farmer": "Rusliansyah", "village": "Miau Baru", "areaHa": 2.54, "legalType": "SKT Desa", "plantYear": 2016, "forestOverlap": false, "docs": {"polygon": true, "ktp": true, "landDoc": false, "noForest": true}, "coords": [[1.14363, 116.86574], [1.14415, 116.86569], [1.14432, 116.86504], [1.14427, 116.86436], [1.1438, 116.86407], [1.14328, 116.86391], [1.14301, 116.86449], [1.14278, 116.86512], [1.14318, 116.8656]]},
@@ -1200,7 +1200,7 @@ function openClusterModal(mode = "create") {
     document.getElementById("cName").value = "";
     document.getElementById("cCode").value = `ID-PPU-${num}`;
     document.getElementById("cTargetHa").value = "250";
-    document.getElementById("cDesc").value = "Koperasi sawit swadaya dalam pendampingan pemetaan poligon e-STDB & persiapan wajib ISPO 2029.";
+    document.getElementById("cDesc").value = "Koperasi sawit rakyat dalam pendampingan pemetaan kebun bersama dan penataan arsip digital siap e-STDB.";
     const emptyRadio = document.querySelector('input[name="cSeedMode"][value="empty"]');
     if (emptyRadio) emptyRadio.checked = true;
   }
@@ -1360,7 +1360,7 @@ function renderPassportView() {
     document.getElementById("pcGps").textContent = `${c.center[0].toFixed(4)}, ${c.center[1].toFixed(4)}`;
     document.getElementById("pcLegal").textContent = "-";
     document.getElementById("pcForest").textContent = "-";
-    document.getElementById("pcCoopFoot").textContent = `${c.name} • Perpres No. 16/2025`;
+    document.getElementById("pcCoopFoot").textContent = `${c.name} • Paspor Digital SawitTrace`;
     document.getElementById("pcBadge").textContent = "KOSONG";
     document.getElementById("pcBadge").className = "pc-badge pending";
     document.getElementById("pcPct").textContent = "0%";
@@ -1388,7 +1388,7 @@ function renderPassportView() {
   document.getElementById("pcLegal").textContent = p.legalType;
   document.getElementById("pcForest").textContent = p.forestOverlap ? "Perlu Verifikasi Dinas" : "Bebas Hutan (APL)";
   document.getElementById("pcForest").style.color = p.forestOverlap ? "#B83227" : "#1E7A4E";
-  document.getElementById("pcCoopFoot").textContent = `${c.name} • Acuan Perpres No. 16/2025`;
+  document.getElementById("pcCoopFoot").textContent = `${c.name} • Paspor Digital SawitTrace`;
 
   const badge = document.getElementById("pcBadge");
   badge.textContent = meta.label.toUpperCase();
@@ -1462,7 +1462,7 @@ function updateCountdown() {
   const target = new Date("2029-03-19T00:00:00+08:00");
   const months = Math.max(0, Math.floor((target - new Date()) / (1000 * 60 * 60 * 24 * 30)));
   const el = document.getElementById("ispoCountdown");
-  if (el) el.textContent = `Wajib ISPO Mar 2029 • ~${months} bln`;
+  if (el) el.textContent = "Aktif • Siap e-STDB";
   const pEl = document.getElementById("portalCountdown");
   if (pEl) pEl.textContent = `Mar 2029 (~${months} bln)`;
 }
