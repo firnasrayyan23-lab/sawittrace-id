@@ -1,5 +1,5 @@
 /* =====================================================================
-   SawitTrace ID — Portal Transparansi + Enterprise Sidebar Dashboard
+   SawitTrace ID — Portal & Dashboard Monitoring ICS Sawit Rakyat
    Organic Multi-Vertex GIS Polygons + Interactive Draw + Full CRUD
    Platform Pemetaan Poligon & ICS • Kalimantan Timur
    ===================================================================== */
@@ -432,6 +432,8 @@ function refreshDashboardAll() {
   }
 
   document.getElementById("dashClusterSubtitle").textContent = `${c.name} • ${c.district}`;
+  const coordEl = document.getElementById("mapCoordReadout");
+  if (coordEl && Array.isArray(c.center)) coordEl.textContent = `${c.center[0].toFixed(4)}, ${c.center[1].toFixed(4)}`;
   document.getElementById("kpiReadiness").textContent = pct + "%";
   document.getElementById("kpiReadyCount").textContent = `${ready} / ${total} persil siap e-STDB`;
   document.getElementById("kpiArea").textContent = area.toFixed(2).replace(".", ",") + " Ha";
@@ -890,7 +892,7 @@ function setMapLayerMode(offlineVector, notify = true) {
   document.getElementById("btnLayerSat").classList.toggle("active", !offlineVector);
   document.getElementById("btnLayerOffline").classList.toggle("active", offlineVector);
   if (!offlineVector && leafletMap) setTimeout(() => leafletMap.invalidateSize(), 60);
-  if (notify) showToast(offlineVector ? "Beralih ke Peta Vektor Offline (zero-signal)." : "Beralih ke Citra Satelit Esri.");
+  if (notify) showToast(offlineVector ? "Beralih ke Peta Vektor Offline (tanpa sinyal)." : "Beralih ke Citra Satelit Esri.");
 }
 
 // =====================================================================
@@ -1279,7 +1281,7 @@ function renderQueuePanel() {
   document.getElementById("queueCountText").textContent = String(offlineQueue.length);
   const list = document.getElementById("queueList");
   if (offlineQueue.length === 0) {
-    list.innerHTML = `<p style="margin:0;">Tidak ada data tertahan. Aktifkan <em>Simulasi Offline Kebun</em> di sidebar kiri bawah untuk menguji antrean lokal.</p>`;
+    list.innerHTML = `<p style="margin:0;">Tidak ada data tertahan. Aktifkan <em>Mode Offline Kebun</em> di sidebar kiri bawah untuk menguji antrean lokal.</p>`;
     return;
   }
   list.innerHTML = offlineQueue.map(q => `
@@ -1292,7 +1294,7 @@ function renderQueuePanel() {
 
 function syncOfflineQueue() {
   if (isOfflineMode) {
-    showToast("Matikan Simulasi Offline Kebun terlebih dahulu untuk menyinkronkan.");
+    showToast("Matikan Mode Offline Kebun terlebih dahulu untuk menyinkronkan.");
     return;
   }
   if (offlineQueue.length === 0) {
@@ -1348,13 +1350,31 @@ function generateQrSvg(text) {
 function renderPassportView() {
   const list = getParcels();
   const p = list.find(i => i.id === selectedParcelId) || list[0];
-  if (!p) return;
+  const c = getCluster();
+  if (!p) {
+    document.getElementById("passportShareUrl").value = `${window.location.origin}${window.location.pathname}`;
+    document.getElementById("pcId").textContent = "BELUM ADA PERSIL";
+    document.getElementById("pcFarmer").textContent = c.name;
+    document.getElementById("pcLoc").textContent = c.district;
+    document.getElementById("pcArea").textContent = "0,00 Ha";
+    document.getElementById("pcGps").textContent = `${c.center[0].toFixed(4)}, ${c.center[1].toFixed(4)}`;
+    document.getElementById("pcLegal").textContent = "-";
+    document.getElementById("pcForest").textContent = "-";
+    document.getElementById("pcCoopFoot").textContent = `${c.name} • Perpres No. 16/2025`;
+    document.getElementById("pcBadge").textContent = "KOSONG";
+    document.getElementById("pcBadge").className = "pc-badge pending";
+    document.getElementById("pcPct").textContent = "0%";
+    document.getElementById("pcProgFill").style.width = "0%";
+    document.getElementById("pcNote").textContent = "Tambahkan atau gambar poligon persil pada klaster ini untuk menerbitkan Kartu QR.";
+    document.getElementById("pcQrSvg").innerHTML = generateQrSvg(`${window.location.origin}${window.location.pathname}`);
+    document.getElementById("pcMiniPoly").innerHTML = `<text x="90" y="42" text-anchor="middle" fill="#607368" font-size="10" font-family="Source Sans 3, sans-serif">Belum ada poligon</text>`;
+    return;
+  }
   const st = getParcelStatus(p);
   const meta = getStatusMeta(st);
   const [clat, clng] = getCentroid(p.coords);
   const docsDone = Object.values(p.docs).filter(Boolean).length;
   const pct = Math.round((docsDone / 4) * 100);
-  const c = getCluster();
 
   document.getElementById("passportParcelSelect").value = p.id;
   const shareUrl = `${window.location.origin}${window.location.pathname}?kartu=${encodeURIComponent(p.id)}`;

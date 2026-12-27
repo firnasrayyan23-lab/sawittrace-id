@@ -15,7 +15,7 @@
 <body class="mode-portal">
 
   <!-- =================================================================
-       MODE 1: PORTAL TRANSPARANSI PUBLIK (TANAMIN-GRADE LANDING & SHOWCASE)
+       MODE 1: PORTAL PUBLIK SAWITTRACE ID
        ================================================================= -->
   <div id="portalShell" class="portal-shell">
     <header class="portal-nav">
@@ -266,7 +266,7 @@
           <label class="offline-switch" for="offlineToggle">
             <input type="checkbox" id="offlineToggle" />
             <span class="switch-track"></span>
-            <span class="switch-text">Simulasi Offline Kebun</span>
+            <span class="switch-text">Mode Offline Kebun</span>
           </label>
         </div>
         <button type="button" class="side-portal-back" id="btnReturnPortal">
@@ -301,7 +301,7 @@
       </header>
 
       <div class="dash-body">
-        <!-- VIEW 0: RINGKASAN DASHBOARD (TANAMIN-GRADE TELEMETRY + CHARTS) -->
+        <!-- VIEW 0: RINGKASAN DASHBOARD -->
         <section class="view-panel active" id="view-overview" aria-label="Ringkasan Monitoring">
           <!-- 4 Primary Telemetry Cards -->
           <div class="kpi-grid-4">
@@ -428,14 +428,14 @@
               <div class="map-stage">
                 <div id="leafletMap" class="leaflet-canvas"></div>
                 <div id="offlineMapStage" class="offline-map-stage" hidden>
-                  <div class="offline-map-badge">Mode Peta Vektor Offline (Zero-Signal Ready)</div>
+                  <div class="offline-map-badge">Mode Peta Vektor Offline (Tanpa Sinyal)</div>
                   <svg id="offlineSvgMap" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid meet"></svg>
                 </div>
               </div>
 
               <div class="map-footer-bar">
                 <span>Klik persil pada peta untuk memeriksa poligon, checklist berkas, dan paspor QR.</span>
-                <span class="mono" id="mapCoordReadout">-0.4920, 116.9520</span>
+                <span class="mono" id="mapCoordReadout">-0.2780, 116.7720</span>
               </div>
             </div>
 
@@ -452,7 +452,7 @@
               <div class="inspector-metrics">
                 <div class="mini-stat">
                   <span>Luas Poligon</span>
-                  <strong class="mono" id="insArea">2,45 Ha</strong>
+                  <strong class="mono" id="insArea">2,53 Ha</strong>
                 </div>
                 <div class="mini-stat">
                   <span>Alas Hak</span>
@@ -460,7 +460,7 @@
                 </div>
                 <div class="mini-stat">
                   <span>Centroid</span>
-                  <strong class="mono" id="insCentroid">-0.490, 116.946</strong>
+                  <strong class="mono" id="insCentroid">-0.276, 116.766</strong>
                 </div>
               </div>
 
@@ -567,7 +567,7 @@
 
             <div class="card-block">
               <h2 class="section-title">Input Lapangan Cepat (Uji Antrean Offline)</h2>
-              <p class="section-desc">Aktifkan <strong>Simulasi Offline Kebun</strong> di sidebar kiri bawah, lalu simpan persil baru untuk melihat penyimpanan lokal (<code>localStorage</code>).</p>
+              <p class="section-desc">Aktifkan <strong>Mode Offline Kebun</strong> di sidebar kiri bawah, lalu simpan persil baru untuk melihat penyimpanan lokal (<code>localStorage</code>).</p>
 
               <form id="offlineParcelForm" class="parcel-form">
                 <div class="form-row">
@@ -621,7 +621,7 @@
               </label>
 
               <div class="share-link-box">
-                <span class="share-label">Tautan Publik Read-Only:</span>
+                <span class="share-label">Tautan Publik Kartu Kebun:</span>
                 <div class="share-row">
                   <input type="text" id="passportShareUrl" class="mono share-input" readonly />
                   <button class="btn btn-outline btn-sm" id="btnCopyShare" type="button">Salin Link</button>
@@ -665,8 +665,8 @@
                 </div>
 
                 <div class="pc-grid">
-                  <div><span>Luas Poligon</span><strong class="mono" id="pcArea">2,45 Ha</strong></div>
-                  <div><span>Centroid GPS</span><strong class="mono" id="pcGps">-0.4903, 116.9456</strong></div>
+                  <div><span>Luas Poligon</span><strong class="mono" id="pcArea">2,53 Ha</strong></div>
+                  <div><span>Centroid GPS</span><strong class="mono" id="pcGps">-0.2760, 116.7656</strong></div>
                   <div><span>Alas Hak</span><strong id="pcLegal">SKT Desa</strong></div>
                   <div><span>Cek Kawasan Hutan</span><strong id="pcForest">Bebas Hutan (APL)</strong></div>
                 </div>
