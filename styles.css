@@ -113,6 +113,7 @@ html, body {
 .chip-btn.active { background: var(--forest); color: #FFFFFF; border-color: var(--forest); }
 
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+.brand-full-logo { height: 38px; width: auto; display: block; object-fit: contain; }
 .brand-logo { border-radius: 9px; display: block; flex-shrink: 0; }
 .brand-text { display: flex; flex-direction: column; }
 .brand-name { font-family: 'Libre Franklin', 'Source Sans 3', sans-serif; font-size: 19px; font-weight: 800; line-height: 1.1; color: var(--forest); }
